@@ -1,8 +1,7 @@
-![](docs/img/huike.png)
+# 心飞客管
 
-官方主页：https://pip.itcast.cn/java-hk)
 
-演示地址：http://huike-crm.itheima.net/#/login
+
 
 ## 一、项目介绍
 
