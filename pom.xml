@@ -32,7 +32,7 @@
         <poi.version>4.1.2</poi.version>
         <velocity.version>1.7</velocity.version>
         <jwt.version>0.9.1</jwt.version>
-        <org.projectlombok.version>1.18.8</org.projectlombok.version>
+        <org.projectlombok.version>1.18.30</org.projectlombok.version>
         <miniio.version>8.3.3</miniio.version>
         <esay_excel.version>2.2.6</esay_excel.version>
         <xxl_job.version>2.1.0</xxl_job.version>
@@ -240,6 +240,15 @@
         <module>itxinfei-crm-task</module>
     </modules>
     <packaging>pom</packaging>
+
+    <dependencies>
+        <!-- 全模块统一 lombok，供 VO/实体类使用 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
 
 
 
