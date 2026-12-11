@@ -50,4 +50,4 @@ nbdist/
 
 # 大文件仅保留本地，不纳入版本控制
 /minio/minio.exe
-/huike-ui-master.zip
+/itxinfei-crm-ui-master.zip

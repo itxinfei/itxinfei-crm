@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.huike</groupId>
-    <artifactId>huike-parent</artifactId>
+    <groupId>com.itxinfei.crm</groupId>
+    <artifactId>itxinfei-crm-parent</artifactId>
     <version>3.4.0</version>
 
     <name>huike</name>
@@ -157,35 +157,35 @@
 
             <!-- 核心模块-->
             <dependency>
-                <groupId>com.huike</groupId>
-                <artifactId>huike-framework</artifactId>
+                <groupId>com.itxinfei.crm</groupId>
+                <artifactId>itxinfei-crm-framework</artifactId>
                 <version>${huike.version}</version>
             </dependency>
 
             <!-- 系统模块-->
             <dependency>
-                <groupId>com.huike</groupId>
-                <artifactId>huike-system</artifactId>
+                <groupId>com.itxinfei.crm</groupId>
+                <artifactId>itxinfei-crm-system</artifactId>
                 <version>${huike.version}</version>
             </dependency>
 
             <!-- 通用工具-->
             <dependency>
-                <groupId>com.huike</groupId>
-                <artifactId>huike-common</artifactId>
+                <groupId>com.itxinfei.crm</groupId>
+                <artifactId>itxinfei-crm-common</artifactId>
                 <version>${huike.version}</version>
             </dependency>
 
             <!-- 核心模块-->
             <dependency>
-                <groupId>com.huike</groupId>
-                <artifactId>huike-clues</artifactId>
+                <groupId>com.itxinfei.crm</groupId>
+                <artifactId>itxinfei-crm-clues</artifactId>
                 <version>${huike.version}</version>
             </dependency>
 
             <dependency>
-                <groupId>com.huike</groupId>
-                <artifactId>huike-business</artifactId>
+                <groupId>com.itxinfei.crm</groupId>
+                <artifactId>itxinfei-crm-business</artifactId>
                 <version>${huike.version}</version>
             </dependency>
 
@@ -228,16 +228,16 @@
     </dependencyManagement>
 
     <modules>
-        <module>huike-admin</module>
-        <module>huike-framework</module>
-        <module>huike-system</module>
-        <module>huike-common</module>
-        <module>huike-clues</module>
-        <module>huike-business</module>
-        <module>huike-mybatis-review</module>
-        <module>huike-contract</module>
-        <module>huike-report</module>
-        <module>huike-task</module>
+        <module>itxinfei-crm-admin</module>
+        <module>itxinfei-crm-framework</module>
+        <module>itxinfei-crm-system</module>
+        <module>itxinfei-crm-common</module>
+        <module>itxinfei-crm-clues</module>
+        <module>itxinfei-crm-business</module>
+        <module>itxinfei-crm-mybatis-review</module>
+        <module>itxinfei-crm-contract</module>
+        <module>itxinfei-crm-report</module>
+        <module>itxinfei-crm-task</module>
     </modules>
     <packaging>pom</packaging>
 
@@ -282,7 +282,7 @@
                 </dependencies>
                 <configuration>
                     <serverId>huike</serverId>
-                    <fromFile>F:/crm/huike-parent/huike-admin/target/huike-admin.jar</fromFile>
+                    <fromFile>F:/crm/itxinfei-crm-parent/itxinfei-crm-admin/target/itxinfei-crm-admin.jar</fromFile>
                     <url>scp://172.17.2.65/root/soft/</url>
                     <commands>
                         <command>sh /root/soft/jk.sh</command>

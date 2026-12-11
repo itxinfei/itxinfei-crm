@@ -1,4 +1,4 @@
-# Huike CRM (huike-parent)
+# Huike CRM (itxinfei-crm-parent)
 
 [中文](README.md) · English
 
