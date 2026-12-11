@@ -6,7 +6,7 @@ import java.io.IOException;
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.itxinfei.crm.common.config.HuiKeConfig;
+import com.itxinfei.crm.common.config.ItxinfeiCrmConfig;
 import com.itxinfei.crm.common.constant.Constants;
 import com.itxinfei.crm.common.exception.file.FileNameLengthLimitExceededException;
 import com.itxinfei.crm.common.exception.file.FileSizeLimitExceededException;
@@ -35,7 +35,7 @@ public class FileUploadUtils
     /**
      * 默认上传的地址
      */
-    private static String defaultBaseDir = HuiKeConfig.getProfile();
+    private static String defaultBaseDir = ItxinfeiCrmConfig.getProfile();
 
     public static void setDefaultBaseDir(String defaultBaseDir)
     {
@@ -146,7 +146,7 @@ public class FileUploadUtils
 
     private static final String getPathFileName(String uploadDir, String fileName) throws IOException
     {
-        int dirLastIndex = HuiKeConfig.getProfile().length() + 1;
+        int dirLastIndex = ItxinfeiCrmConfig.getProfile().length() + 1;
         String currentDir = StringUtils.substring(uploadDir, dirLastIndex);
         String pathFileName = Constants.RESOURCE_PREFIX + "/" + currentDir + "/" + fileName;
         return pathFileName;

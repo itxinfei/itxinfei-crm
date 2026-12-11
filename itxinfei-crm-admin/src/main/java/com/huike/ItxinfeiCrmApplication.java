@@ -18,14 +18,14 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 @SpringBootApplication(exclude = { DataSourceAutoConfiguration.class})
 @EnableScheduling
-//public class HuiKeApplication implements CommandLineRunner {
-public class HuiKeApplication {
+//public class ItxinfeiCrmApplication implements CommandLineRunner {
+public class ItxinfeiCrmApplication {
 
     /*@Autowired
     private ITbActivityService activityService;*/
 
     public static void main(String[] args){
-        SpringApplication.run(HuiKeApplication.class, args);
+        SpringApplication.run(ItxinfeiCrmApplication.class, args);
     }
 
     /*@Override

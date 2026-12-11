@@ -8,12 +8,12 @@
     <artifactId>itxinfei-crm-parent</artifactId>
     <version>3.4.0</version>
 
-    <name>huike</name>
-    <url>http://www.huike.vip</url>
+    <name>itxinfei-crm</name>
+    <url>http://www.itxinfei-crm.vip</url>
     <description>会客crm管理系统</description>
 
     <properties>
-        <huike.version>3.4.0</huike.version>
+        <itxinfei-crm.version>3.4.0</itxinfei-crm.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
@@ -159,34 +159,34 @@
             <dependency>
                 <groupId>com.itxinfei.crm</groupId>
                 <artifactId>itxinfei-crm-framework</artifactId>
-                <version>${huike.version}</version>
+                <version>${itxinfei-crm.version}</version>
             </dependency>
 
             <!-- 系统模块-->
             <dependency>
                 <groupId>com.itxinfei.crm</groupId>
                 <artifactId>itxinfei-crm-system</artifactId>
-                <version>${huike.version}</version>
+                <version>${itxinfei-crm.version}</version>
             </dependency>
 
             <!-- 通用工具-->
             <dependency>
                 <groupId>com.itxinfei.crm</groupId>
                 <artifactId>itxinfei-crm-common</artifactId>
-                <version>${huike.version}</version>
+                <version>${itxinfei-crm.version}</version>
             </dependency>
 
             <!-- 核心模块-->
             <dependency>
                 <groupId>com.itxinfei.crm</groupId>
                 <artifactId>itxinfei-crm-clues</artifactId>
-                <version>${huike.version}</version>
+                <version>${itxinfei-crm.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>com.itxinfei.crm</groupId>
                 <artifactId>itxinfei-crm-business</artifactId>
-                <version>${huike.version}</version>
+                <version>${itxinfei-crm.version}</version>
             </dependency>
 
             <!--规则-->
@@ -281,7 +281,7 @@
                     </dependency>
                 </dependencies>
                 <configuration>
-                    <serverId>huike</serverId>
+                    <serverId>itxinfei-crm</serverId>
                     <fromFile>F:/crm/itxinfei-crm-parent/itxinfei-crm-admin/target/itxinfei-crm-admin.jar</fromFile>
                     <url>scp://172.17.2.65/root/soft/</url>
                     <commands>

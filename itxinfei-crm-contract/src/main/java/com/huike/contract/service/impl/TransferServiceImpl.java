@@ -9,7 +9,7 @@ import com.itxinfei.crm.clues.mapper.TbAssignRecordMapper;
 import com.itxinfei.crm.clues.mapper.TbClueMapper;
 import com.itxinfei.crm.clues.service.ISysUserService;
 import com.itxinfei.crm.clues.service.ITbRulePoolService;
-import com.itxinfei.crm.clues.utils.HuiKeCrmDateUtils;
+import com.itxinfei.crm.clues.utils.ItxinfeiCrmCrmDateUtils;
 import com.itxinfei.crm.clues.utils.JobUtils;
 import com.itxinfei.crm.common.constant.Constants;
 import com.itxinfei.crm.common.core.domain.entity.SysUser;
@@ -98,7 +98,7 @@ public class TransferServiceImpl implements ITransferService {
             tbAssignRecord.setCreateTime(DateUtils.getNowDate());
             assignRecordMapper.updateAssignRecord(tbAssignRecord);
             clueMapper.setTransfer(tbAssignRecord.getAssignId(), TbClue.StatusType.UNFOLLOWED.getValue());
-            Date endDate = HuiKeCrmDateUtils.getEndDateByRule(tbAssignRecord);
+            Date endDate = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbAssignRecord);
             clueMapper.updateClueEndTimeById(tbAssignRecord.getAssignId(),endDate);
             if (transferUserClueNum + i >= rulePool.getMaxNunmber()) {
                 result.put("flag",false);
@@ -132,7 +132,7 @@ public class TransferServiceImpl implements ITransferService {
                         tbAssignRecord.setDeptId(sysUser.getDeptId());
                         tbAssignRecord.setCreateTime(DateUtils.getNowDate());
                         assignRecordMapper.updateAssignRecord(tbAssignRecord);
-                        Date endDate = HuiKeCrmDateUtils.getEndDateByRule(tbAssignRecord);
+                        Date endDate = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbAssignRecord);
                         businessMapper.updateBusinessEndTimeById(tbAssignRecord.getAssignId(),endDate);
                         if (transferUserBusinessNum + i >= rulePool.getMaxNunmber()) {
                             result.put("flag",false);

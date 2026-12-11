@@ -47,7 +47,7 @@ import com.itxinfei.crm.common.annotation.Excel;
 import com.itxinfei.crm.common.annotation.Excel.ColumnType;
 import com.itxinfei.crm.common.annotation.Excel.Type;
 import com.itxinfei.crm.common.annotation.Excels;
-import com.itxinfei.crm.common.config.HuiKeConfig;
+import com.itxinfei.crm.common.config.ItxinfeiCrmConfig;
 import com.itxinfei.crm.common.core.domain.AjaxResult;
 import com.itxinfei.crm.common.core.text.Convert;
 import com.itxinfei.crm.common.exception.CustomException;
@@ -885,7 +885,7 @@ public class ExcelUtil<T>
      */
     public String getAbsoluteFile(String filename)
     {
-        String downloadPath = HuiKeConfig.getDownloadPath() + filename;
+        String downloadPath = ItxinfeiCrmConfig.getDownloadPath() + filename;
         File desc = new File(downloadPath);
         if (!desc.getParentFile().exists())
         {

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.itxinfei.crm.common.annotation.Log;
-import com.itxinfei.crm.common.config.HuiKeConfig;
+import com.itxinfei.crm.common.config.ItxinfeiCrmConfig;
 import com.itxinfei.crm.common.constant.UserConstants;
 import com.itxinfei.crm.common.core.controller.BaseController;
 import com.itxinfei.crm.common.core.domain.AjaxResult;
@@ -109,7 +109,7 @@ public class SysProfileController extends BaseController {
     public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws IOException {
         if (!file.isEmpty()) {
             LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-            String avatar = FileUploadUtils.upload(HuiKeConfig.getAvatarPath(), file);
+            String avatar = FileUploadUtils.upload(ItxinfeiCrmConfig.getAvatarPath(), file);
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
                 AjaxResult ajax = AjaxResult.success();
                 ajax.put("imgUrl", avatar);

@@ -23,7 +23,7 @@ import com.itxinfei.crm.clues.mapper.TbAssignRecordMapper;
 import com.itxinfei.crm.clues.mapper.TbClueMapper;
 import com.itxinfei.crm.clues.service.ITbClueService;
 import com.itxinfei.crm.clues.service.ITbRulePoolService;
-import com.itxinfei.crm.clues.utils.HuiKeCrmDateUtils;
+import com.itxinfei.crm.clues.utils.ItxinfeiCrmCrmDateUtils;
 import com.itxinfei.crm.clues.utils.JobUtils;
 import com.itxinfei.crm.common.annotation.DataScope;
 import com.itxinfei.crm.common.constant.Constants;
@@ -121,7 +121,7 @@ public class TbBusinessServiceImpl implements ITbBusinessService {
         tbBusinessAssignRecord.setType(Constants.rule_type_business);
         int rows = tbAssignRecordMapper.insertAssignRecord(tbBusinessAssignRecord);
         //修改结束时间
-        Date endTime = HuiKeCrmDateUtils.getEndDateByRule(tbBusinessAssignRecord);
+        Date endTime = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbBusinessAssignRecord);
         tbBusinessMapper.updateBusinessEndTimeById(tbBusiness.getId(), endTime);
 
         return rows;
@@ -180,7 +180,7 @@ public class TbBusinessServiceImpl implements ITbBusinessService {
             //从新分配
             TbAssignRecord record = addNewRecord(businessId, userId);
             //修改结束时间
-            Date endTime = HuiKeCrmDateUtils.getEndDateByRule(record);
+            Date endTime = ItxinfeiCrmCrmDateUtils.getEndDateByRule(record);
             tbBusinessMapper.updateBusinessEndTimeById(businessId, endTime);
         }
         return "全部分配";
@@ -239,7 +239,7 @@ public class TbBusinessServiceImpl implements ITbBusinessService {
             updateStatus(businessId, TbClue.StatusType.UNFOLLOWED.getValue());
             TbAssignRecord tbAssignRecord = addNewRecord(businessId, userId);
             //修改结束时间
-            Date endTime = HuiKeCrmDateUtils.getEndDateByRule(tbAssignRecord);
+            Date endTime = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbAssignRecord);
             tbBusinessMapper.updateBusinessEndTimeById(businessId, endTime);
         }
         return "全部捞取成功";

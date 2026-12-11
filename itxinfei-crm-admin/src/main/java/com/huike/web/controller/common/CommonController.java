@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.itxinfei.crm.clues.service.ISysFileService;
-import com.itxinfei.crm.common.config.HuiKeConfig;
+import com.itxinfei.crm.common.config.ItxinfeiCrmConfig;
 import com.itxinfei.crm.common.constant.Constants;
 import com.itxinfei.crm.common.core.controller.BaseController;
 import com.itxinfei.crm.common.core.domain.AjaxResult;

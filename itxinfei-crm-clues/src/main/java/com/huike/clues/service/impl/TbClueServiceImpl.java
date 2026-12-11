@@ -23,7 +23,7 @@ import com.itxinfei.crm.clues.domain.vo.TbClueExcelVo;
 import com.itxinfei.crm.clues.service.ITbActivityService;
 import com.itxinfei.crm.clues.service.ITbClueService;
 import com.itxinfei.crm.clues.service.ITbRulePoolService;
-import com.itxinfei.crm.clues.utils.HuiKeCrmDateUtils;
+import com.itxinfei.crm.clues.utils.ItxinfeiCrmCrmDateUtils;
 import com.itxinfei.crm.clues.utils.JobUtils;
 import com.itxinfei.crm.common.annotation.DataScope;
 import com.itxinfei.crm.common.constant.Constants;
@@ -146,7 +146,7 @@ public class TbClueServiceImpl implements ITbClueService {
 		tbAssignRecord.setCreateTime(now);
 		int rows = assignRecordMapper.insertAssignRecord(tbAssignRecord);
 		// 线索池规则支持
-		Date endDate = HuiKeCrmDateUtils.getEndDateByRule(tbAssignRecord);
+		Date endDate = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbAssignRecord);
 		tbClueMapper.updateClueEndTimeById(tbClue.getId(), endDate);
 		return rows;
 	}
@@ -279,7 +279,7 @@ public class TbClueServiceImpl implements ITbClueService {
 			// 从新分配
 			updateStatus(clueId, TbClue.StatusType.UNFOLLOWED.getValue());
 			TbAssignRecord tbAssignRecord = addNewRecord(clueId, userId);
-			Date endDate = HuiKeCrmDateUtils.getEndDateByRule(tbAssignRecord);
+			Date endDate = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbAssignRecord);
 			tbClueMapper.updateClueEndTimeById(clueId, endDate);
 		}
 		return "全部分配";
@@ -324,7 +324,7 @@ public class TbClueServiceImpl implements ITbClueService {
 			// 新建分配记录
 			TbAssignRecord tbAssignRecord = addNewRecord(clueId, userId);
 
-			Date endDate = HuiKeCrmDateUtils.getEndDateByRule(tbAssignRecord);
+			Date endDate = ItxinfeiCrmCrmDateUtils.getEndDateByRule(tbAssignRecord);
 			tbClueMapper.updateClueEndTimeById(clueId, endDate);
 		}
 		return "全部捞取成功";

@@ -13,7 +13,7 @@ import com.itxinfei.crm.common.utils.spring.SpringUtils;
  * @author 86150
  *
  */
-public class HuiKeCrmDateUtils {
+public class ItxinfeiCrmCrmDateUtils {
 	
 	/**
 	 * 根据规则获取结束时间

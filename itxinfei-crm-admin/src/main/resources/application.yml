@@ -1,7 +1,7 @@
 # 项目相关配置
-huike:
+itxinfei-crm:
   # 名称
-  name: HuiKe
+  name: ItxinfeiCrm
   # 版本
   version: 3.4.0
   # 版权年份

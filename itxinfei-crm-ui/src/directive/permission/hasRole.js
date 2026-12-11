@@ -1,6 +1,6 @@
  /**
  * 角色权限处理
- * Copyright (c) 2019 huike
+ * Copyright (c) 2019 itxinfei-crm
  */
  
 import store from '@/store'

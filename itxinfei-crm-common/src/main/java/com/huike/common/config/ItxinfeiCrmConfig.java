@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
  * 
  */
 @Component
-@ConfigurationProperties(prefix = "huike")
-public class HuiKeConfig{
+@ConfigurationProperties(prefix = "itxinfei-crm")
+public class ItxinfeiCrmConfig{
     /** 项目名称 */
     private String name;
 
@@ -76,7 +76,7 @@ public class HuiKeConfig{
 
     public void setProfile(String profile)
     {
-        HuiKeConfig.profile = profile;
+        ItxinfeiCrmConfig.profile = profile;
     }
 
     public static boolean isAddressEnabled()
@@ -86,7 +86,7 @@ public class HuiKeConfig{
 
     public void setAddressEnabled(boolean addressEnabled)
     {
-        HuiKeConfig.addressEnabled = addressEnabled;
+        ItxinfeiCrmConfig.addressEnabled = addressEnabled;
     }
 
     /**
