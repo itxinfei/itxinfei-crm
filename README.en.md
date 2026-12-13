@@ -1,5 +1,7 @@
 # Itxinfei CRM (itxinfei-crm-parent)
 
+> Website: <https://itxinfei-crm.pages.dev/> | Repository: <https://github.com/itxinfei/itxinfei-crm>
+
 [中文](README.md) · English
 
 A customer-relationship-management system for sales organisations, written around the problems of an internet education company: more marketing channels, a growing volume of leads, leads that need segmenting, follow-up records that need to be kept, sales targets that need setting, and sales plans that need measuring.
