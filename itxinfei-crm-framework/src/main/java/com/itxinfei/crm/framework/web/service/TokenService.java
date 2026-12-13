@@ -1,9 +1,13 @@
 package com.itxinfei.crm.framework.web.service;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-import javax.servlet.http.HttpServletRequest;
+import javax.crypto.SecretKey;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -18,7 +22,7 @@ import com.itxinfei.crm.common.utils.uuid.IdUtils;
 import eu.bitwalker.useragentutils.UserAgent;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 
 /**
  * token验证处理
@@ -107,7 +111,9 @@ public class TokenService {
         //存放非敏感信息
         claims.put("username",loginUser.getUsername());
         claims.put("nickName",loginUser.getUser().getNickName());
-        claims.put("createTime",loginUser.getUser().getCreateTime());
+        if (loginUser.getUser().getCreateTime() != null) {
+            claims.put("createTime",loginUser.getUser().getCreateTime());
+        }
         return createToken(claims);
     }
 
@@ -164,10 +170,10 @@ public class TokenService {
      */
     private String createToken(Map<String, Object> claims)
     {
-        String token = Jwts.builder()
-                .setClaims(claims)
-                .signWith(SignatureAlgorithm.HS512, secret).compact();
-        return token;
+        return Jwts.builder()
+                .claims(claims)
+                .signWith(secretKey(), Jwts.SIG.HS512)
+                .compact();
     }
 
     /**
@@ -179,9 +185,26 @@ public class TokenService {
     private Claims parseToken(String token)
     {
         return Jwts.parser()
-                .setSigningKey(secret)
-                .parseClaimsJws(token)
-                .getBody();
+                .verifyWith(secretKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    /**
+     * 由配置的密钥派生 HS512 所需的 64 字节签名密钥，避免改动既有配置
+     */
+    private SecretKey secretKey()
+    {
+        try
+        {
+            byte[] digest = MessageDigest.getInstance("SHA-512").digest(secret.getBytes(StandardCharsets.UTF_8));
+            return Keys.hmacShaKeyFor(digest);
+        }
+        catch (NoSuchAlgorithmException e)
+        {
+            throw new IllegalStateException("JWT 签名密钥初始化失败", e);
+        }
     }
 
     /**

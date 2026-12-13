@@ -12,8 +12,6 @@
     <artifactId>itxinfei-crm-task</artifactId>
 
     <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
     </properties>
     <description>
         spring Task 定时任务

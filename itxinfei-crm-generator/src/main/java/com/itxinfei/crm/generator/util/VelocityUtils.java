@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 
 import org.apache.velocity.VelocityContext;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.itxinfei.crm.common.constant.GenConstants;
 import com.itxinfei.crm.common.utils.DateUtils;
 import com.itxinfei.crm.common.utils.StringUtils;

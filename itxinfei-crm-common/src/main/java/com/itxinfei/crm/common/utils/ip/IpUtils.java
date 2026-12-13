@@ -2,7 +2,7 @@ package com.itxinfei.crm.common.utils.ip;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import com.itxinfei.crm.common.utils.StringUtils;
 import com.itxinfei.crm.common.utils.html.EscapeUtil;
 

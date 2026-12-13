@@ -12,8 +12,6 @@
     <artifactId>itxinfei-crm-mybatis-review</artifactId>
 
     <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
     </properties>
 
     <description>用于回顾三层架构的module</description>

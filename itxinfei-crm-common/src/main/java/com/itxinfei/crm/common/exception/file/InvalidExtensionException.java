@@ -1,14 +1,14 @@
 package com.itxinfei.crm.common.exception.file;
 
+import java.io.IOException;
 import java.util.Arrays;
-import org.apache.commons.fileupload.FileUploadException;
 
 /**
  * 文件上传 误异常类
  * 
  * 
  */
-public class InvalidExtensionException extends FileUploadException
+public class InvalidExtensionException extends IOException
 {
     private static final long serialVersionUID = 1L;
 

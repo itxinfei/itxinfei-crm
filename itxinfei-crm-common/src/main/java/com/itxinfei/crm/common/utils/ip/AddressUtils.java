@@ -2,7 +2,7 @@ package com.itxinfei.crm.common.utils.ip;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.itxinfei.crm.common.config.ItxinfeiCrmConfig;
 import com.itxinfei.crm.common.constant.Constants;
 import com.itxinfei.crm.common.utils.StringUtils;
