@@ -51,3 +51,6 @@ nbdist/
 # 大文件仅保留本地，不纳入版本控制
 /minio/minio.exe
 /itxinfei-crm-ui-master.zip
+
+!/docs/demo/
+!/docs/.nojekyll

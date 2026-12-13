@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登录 · 心飞客管</title>
+<script>
+(function(){
+  var KEY='xinfei:demo:gate:itxinfei-crm';
+  function allowed(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&Date.now()-v.t<12*3600*1000}catch(e){return false}}
+  function gate(){
+    document.body.insertAdjacentHTML('beforeend',
+      '<div style="position:fixed;inset:0;background:rgba(15,23,42,.14);backdrop-filter:blur(2px) saturate(104%);display:grid;place-items:center;padding:16px;z-index:9">'+
+      '<div style="max-width:420px;width:100%;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(8,14,24,.30);border:1px solid rgba(255,255,255,.7);padding:24px;text-align:center">'+
+      '<p style="font-size:14px;color:#334155;margin:0 0 12px">微信关注公众号「心飞为你飞」，回复 <b>itxinfei-crm</b> 获取访问码</p>'+
+      '<input id="cg" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px" placeholder="访问码">'+
+      '<button id="cb" style="margin-top:12px;width:100%;padding:10px;background:#8D46E7;color:#fff;border:0;border-radius:8px;font-size:14px">进入演示</button>'+
+      '<p id="ce" style="color:#dc2626;font-size:12px;margin-top:8px;min-height:16px"></p></div>');
+    var input=document.getElementById('cg'),btn=document.getElementById('cb');
+    btn.onclick=function(){
+      if(input.value.trim()!=='itxinfei'){document.getElementById('ce').textContent='口令不正确，请确认公众号回复后重试';return}
+      localStorage.setItem(KEY,JSON.stringify({t:Date.now()}));
+      location.reload();
+    };
+  }
+  document.addEventListener('DOMContentLoaded',function(){if(!allowed())gate()});
+})();
+</script>
+<style>
+:root{--brand:#8D46E7;--bg:#f4f6fb;--text:#101010}
+@media(prefers-color-scheme:dark){:root{--bg:#08090a;--text:#e5eef6}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.login{width:min(420px,92vw);background:#fff;border-radius:14px;padding:32px 28px;box-shadow:0 24px 60px rgba(8,14,24,.12)}
+@media(prefers-color-scheme:dark){.login{background:#101215}}
+.brand{font-size:13px;letter-spacing:.14em;color:var(--brand)}
+h1{font-size:22px;margin:8px 0 4px}
+p.sub{font-size:13px;color:rgb(16 16 16/66%);margin:0 0 24px}
+@media(prefers-color-scheme:dark){p.sub{color:rgb(229 236 246/66%)}}
+label{display:block;font-size:13px;margin:12px 0 6px}
+input{width:100%;padding:10px 12px;border:1px solid rgb(16 16 16/14%);border-radius:8px;font-size:14px}
+@media(prefers-color-scheme:dark){input{background:#101215;border-color:rgb(229 236 246/16%);color:var(--text)}}
+button{width:100%;margin-top:20px;padding:10px;background:var(--brand);color:#fff;border:0;border-radius:8px;font-size:14px}
+.notice{margin-top:16px;font-size:12px;background:rgb(245 158 11/12%);border:1px solid rgb(245 158 11/30%);border-radius:8px;padding:10px 12px}
+.demo{display:none}
+</style>
+</head>
+<body data-demo-scaffold="1">
+<div class="login">
+<span class="brand">心飞系列 · ITXINFEI CRM</span>
+<h1>心飞客管</h1>
+<p class="sub">演示环境 · 账号与密码已预填</p>
+<label for="u">账号</label><input id="u" value="admin" autocomplete="off">
+<label for="p">密码</label><input id="p" type="password" value="123456" autocomplete="off">
+<button id="go">登录</button>
+<div class="notice">演示环境 · 心飞软件 · 账号 admin / 密码 123456，数据全部本地虚构</div>
+</div>
+<script>
+document.getElementById('go').onclick=function(){
+  document.querySelector('.login').style.display='none';
+  var d=document.createElement('div');d.className='demo';
+  d.innerHTML='<h2>欢迎，'+document.getElementById('u').value+'</h2>'+
+    '<p>这是心飞客管的静态演示占位：真实产品能力以源码仓库为准。</p>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:8px;border-bottom:1px solid rgb(16 16 16/12%)">模块</th><th style="text-align:left;padding:8px;border-bottom:1px solid rgb(16 16 16/12%)">说明</th></tr>'+
+    '<tr><td style="padding:8px">客户档案</td><td style="padding:8px">演示占位条目</td></tr>'+
+    '<tr><td style="padding:8px">销售管道</td><td style="padding:8px">演示占位条目</td></tr>'+
+    '<tr><td style="padding:8px">售后工单</td><td style="padding:8px">演示占位条目</td></tr></table>';
+  document.body.appendChild(d);
+};
+</script>
+</body>
+</html>
