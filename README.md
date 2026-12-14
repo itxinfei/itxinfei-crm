@@ -79,6 +79,49 @@
 - redis 5.6+
 - docs/安装手册/install.md)
 
+### 9、快速开始（本地跑起来）
+
+**① 建库并导入 SQL**
+
+SQL 是纯表结构与初始数据，先建库再导入（库名可自定，需与下面 `application-druid.yml` 的数据源 `url` 一致）：
+
+```bash
+mysql -u root -p -e "CREATE DATABASE \`itxinfei-crm\` DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci"
+mysql -u root -p itxinfei-crm < itxinfei-crm.sql
+```
+
+**② 改数据源配置**
+
+打开 `itxinfei-crm-admin/src/main/resources/application-druid.yml`，把 `url`、`username`、`password` 改成你本机的 MySQL；Redis 地址在 `application.yml`（默认 `127.0.0.1:6379`，有密码就去掉注释填 `password`）。
+
+**③ 启动 Redis**
+
+本地 Redis 需先跑起来（默认 6379），后端登录与缓存依赖它。
+
+**④ 编译后端**
+
+```bash
+mvn clean package -DskipTests
+```
+
+**⑤ 启动后端**
+
+```bash
+java -jar itxinfei-crm-admin/target/itxinfei-crm-admin.jar
+```
+
+后端默认端口 `8080`，启动日志出现 `Started ItxinfeiCrmApplication` 即成功。
+
+**⑥ 启动前端**
+
+```bash
+cd itxinfei-crm-ui
+npm install
+npm run dev
+```
+
+浏览器打开终端提示的地址（Vue CLI 默认 `http://localhost:80` 或 `8081`），账号密码见 SQL 初始化数据。完整部署（Nginx + 生产构建）见 `docs/安装手册/`。
+
 ## 二、项目截图
 ### 1、线索管理
 ![](docs/img/页面/线索管理.png)
