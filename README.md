@@ -132,6 +132,34 @@ npm run dev
 - 环境要求 **JDK 1.8+ / MySQL 8.0+**
 - 覆盖 **6** 类客户经营对象：线索、客户、商机、合同、回款、售后工单
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="运营后台 · 客户管理" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 客户管理</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-sales-01.png" alt="销售工作台 · 我的看板" width="100%">
+</div>
+
+<p align="center"><sub>销售工作台 · 我的看板</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-sales-02.png" alt="销售工作台 · 商机漏斗" width="100%">
+</div>
+
+<p align="center"><sub>销售工作台 · 商机漏斗</sub></p>
+
 ## 边界与限制
 
 - 演示账号与初始数据在 SQL 脚本中，属 mock 数据；正式使用需自行初始化真实数据。
