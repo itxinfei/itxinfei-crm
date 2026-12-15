@@ -1,6 +1,20 @@
 # 心飞客管
 
-> 官网：<https://itxinfei-crm.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-crm> · <https://github.com/itxinfei/itxinfei-crm>
+<a href="https://gitee.com/itxinfei/itxinfei-crm/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-crm/badge/star.svg?theme=gvp" alt="star"></a>
+<a href="https://gitee.com/itxinfei/itxinfei-crm/members"><img src="https://gitee.com/itxinfei/itxinfei-crm/badge/fork.svg?theme=gvp" alt="fork"></a>
+
+> 官网：<https://itxinfei-crm.pages.dev/> ｜ 演示：<https://itxinfei-crm.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-crm> · <https://github.com/itxinfei/itxinfei-crm>
+
+> **定位（是什么）**：心飞客管是一套以客户为中心的 CRM 系统，覆盖线索、客户、商机、合同、回款与售后工单，支持公海池分配、跟进提醒与业绩看板，适合中小企业全渠道客户经营。
+
+## 60 秒看懂：痛点 → 系统怎么解
+
+| 你关心的 | 心飞客管怎么处理 |
+| --- | --- |
+| 渠道变多、线索量变大，Excel 管不过来 | 线索统一录入、分池分配、跟进记录留痕 |
+| 客户信息分散、销售人员离职带走客户 | 客户资源归公司所有，公海池回收再分配 |
+| 销售目标与计划统计靠人工汇总 | 业绩看板按目标/计划自动统计 |
+| 客户跟进、服务、成交、售后断裂 | 一条链路串起跟进 → 成交 → 售后工单 |
 
 
 
@@ -110,7 +124,25 @@ npm run dev
 
 浏览器打开终端提示的地址（Vue CLI 默认 `http://localhost:80` 或 `8081`），账号密码见 SQL 初始化数据。完整部署（Nginx + 生产构建）见 `docs/安装手册/`。
 
+## 关键数字
+
+以下数字来自仓库 README 与配置，可核对（结构/环境统计，非压测数据）：
+
+- 后端服务端口 **8080**，前端 Vue CLI 默认 **80 / 8081**，Redis 默认 **6379**
+- 环境要求 **JDK 1.8+ / MySQL 8.0+**
+- 覆盖 **6** 类客户经营对象：线索、客户、商机、合同、回款、售后工单
+
+## 边界与限制
+
+- 演示账号与初始数据在 SQL 脚本中，属 mock 数据；正式使用需自行初始化真实数据。
+- 未附压测报告与性能数字；上面的数字是结构与环境统计，不是性能数据。
+- 完整部署（Nginx + 生产构建）见 `docs/安装手册/`，本 README 的快速开始为本地开发路径。
+- 项目用于学习与二次开发参考，未做生产级安全审计。
+
 ## 二、项目截图
+
+> 当前仓库未收录真实系统 UI 截图，以下为占位，待真实运行环境补充；不把图标或架构图当作界面截图。
+
 ### 1、线索管理
 
 ### 2、商机管理
