@@ -19,6 +19,8 @@ import com.itxinfei.crm.common.utils.StringUtils;
  * 
  */
 public class FileUtils extends org.apache.commons.io.FileUtils {
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FileUtils.class);
+
 	public static String FILENAME_PATTERN = "[a-zA-Z0-9_\\-\\|\\.\\u4e00-\\u9fa5]+";
 
 	/**
@@ -48,14 +50,14 @@ public class FileUtils extends org.apache.commons.io.FileUtils {
 				try {
 					os.close();
 				} catch (IOException e1) {
-					e1.printStackTrace();
+					log.warn("关闭输出流失败", e1);
 				}
 			}
 			if (fis != null) {
 				try {
 					fis.close();
 				} catch (IOException e1) {
-					e1.printStackTrace();
+					log.warn("关闭文件输入流失败", e1);
 				}
 			}
 		}

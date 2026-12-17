@@ -396,7 +396,7 @@ public class ExcelUtil<T>
                 }
                 catch (IOException e1)
                 {
-                    e1.printStackTrace();
+                    log.warn("关闭Excel工作簿失败", e1);
                 }
             }
             if (out != null)
@@ -407,7 +407,7 @@ public class ExcelUtil<T>
                 }
                 catch (IOException e1)
                 {
-                    e1.printStackTrace();
+                    log.warn("关闭导出输出流失败", e1);
                 }
             }
         }
@@ -891,7 +891,7 @@ public class ExcelUtil<T>
         {
             desc.getParentFile().mkdirs();
         }
-        System.out.println("-------- getAbsoluteFile--- "+downloadPath);
+        log.info("-------- getAbsoluteFile--- {}", downloadPath);
         return downloadPath;
     }
 

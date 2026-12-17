@@ -42,6 +42,8 @@ import com.itxinfei.crm.common.utils.bean.BeanUtils;
 @Service
 public class TbClueServiceImpl implements ITbClueService {
 
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TbClueServiceImpl.class);
+
 	@Autowired
 	private Rule rule;
 
@@ -247,7 +249,7 @@ public class TbClueServiceImpl implements ITbClueService {
 					failureNum++;
 				}
 			} catch (Exception e) {
-				e.printStackTrace();
+				log.error("导入线索失败", e);
 				failureNum++;
 			}
 		}
@@ -507,7 +509,7 @@ public class TbClueServiceImpl implements ITbClueService {
 				return ImportResultDTO.error();
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("单条线索数据添加入库失败", e);
 
 		}
 

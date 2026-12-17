@@ -32,6 +32,8 @@ import com.itxinfei.crm.common.utils.StringUtils;
 @Configuration
 public class MyBatisConfig
 {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MyBatisConfig.class);
+
     @Autowired
     private Environment env;
 
@@ -64,7 +66,7 @@ public class MyBatisConfig
                             }
                             catch (ClassNotFoundException e)
                             {
-                                e.printStackTrace();
+                                log.error("扫描typeAliasesPackage时类加载失败", e);
                             }
                         }
                     }
@@ -86,7 +88,7 @@ public class MyBatisConfig
         }
         catch (IOException e)
         {
-            e.printStackTrace();
+            log.error("扫描typeAliasesPackage资源失败", e);
         }
         return typeAliasesPackage;
     }

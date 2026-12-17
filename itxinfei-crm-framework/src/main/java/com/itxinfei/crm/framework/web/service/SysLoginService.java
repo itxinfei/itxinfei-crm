@@ -25,6 +25,8 @@ import com.itxinfei.crm.framework.manager.factory.AsyncFactory;
  */
 @Component
 public class SysLoginService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SysLoginService.class);
+
     @Autowired
     private TokenService tokenService;
 
@@ -66,11 +68,11 @@ public class SysLoginService {
              * UserDetailsServiceImpl.loadUserByUsername
              */
             // 该方法会去调用UserDetailsServiceImpl.loadUserByUsername
-            System.out.println("username "+username+" -----password "+password);
+            log.info("username {} -----password {}", username, password);
             authentication = authenticationManager
                     .authenticate(new UsernamePasswordAuthenticationToken(username, password));
         }catch (Exception e) {
-            e.printStackTrace();
+            log.error("用户登录认证失败", e);
             if (e instanceof BadCredentialsException) {
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.not.match")));
                 throw new UserPasswordNotMatchException();

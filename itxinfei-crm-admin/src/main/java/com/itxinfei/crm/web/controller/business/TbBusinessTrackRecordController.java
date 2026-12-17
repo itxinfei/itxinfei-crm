@@ -34,6 +34,8 @@ import com.itxinfei.crm.common.utils.SecurityUtils;
 @RequestMapping("/business/record")
 public class TbBusinessTrackRecordController extends BaseController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TbBusinessTrackRecordController.class);
+
     @Autowired
     private ITbBusinessTrackRecordService tbBusinessTrackRecordService;
 
@@ -66,7 +68,7 @@ public class TbBusinessTrackRecordController extends BaseController {
     @Log(title = "商机跟进记录", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BusinessTrackVo businessTrackVo){
-        System.out.println("-------"+businessTrackVo);
+        log.info("-------{}", businessTrackVo);
         TbBusinessTrackRecord trackRecord=new TbBusinessTrackRecord();
         BeanUtils.copyProperties(businessTrackVo,trackRecord);
         trackRecord.setCreateTime(DateUtils.getNowDate());

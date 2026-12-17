@@ -13,6 +13,8 @@ import org.apache.commons.lang3.time.DateFormatUtils;
  */
 public class DateUtils extends org.apache.commons.lang3.time.DateUtils
 {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DateUtils.class);
+
     public static String YYYY = "yyyy";
 
     public static String YYYY_MM = "yyyy-MM";
@@ -169,7 +171,7 @@ public class DateUtils extends org.apache.commons.lang3.time.DateUtils
             date1=dateFormat.parse(dateFormat.format(date));
             date2 = dateFormat.parse(compareDate);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("日期比较时解析失败, compareDate={}", compareDate, e);
         }
         return date1.compareTo(date2);
     }
@@ -187,7 +189,7 @@ public class DateUtils extends org.apache.commons.lang3.time.DateUtils
                 return true;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("日期区间判断时解析失败, begin={}, end={}", begin, end, e);
         }
         return  false;
     }

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 @Component("ruleBusinessPoolTask")
 public class RuleBusinessPoolTask {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RuleBusinessPoolTask.class);
 
     @Autowired
     private ITbBusinessService businessService;
@@ -21,7 +22,7 @@ public class RuleBusinessPoolTask {
             businessService.updateStatus(business.getId(),
                     TbBusiness.StatusType.RECOVERY.getValue());
         }
-        System.out.println("-------------recovery"+business );
+        log.info("-------------recovery" + business);
     }
 
 
@@ -32,6 +33,6 @@ public class RuleBusinessPoolTask {
 //            tbClue.setStatus("3");
 //            tbClueService.updateTbClue(tbClue);
         }
-        System.out.println("-------------warn----"+business);
+        log.info("-------------warn----" + business);
     }
 }

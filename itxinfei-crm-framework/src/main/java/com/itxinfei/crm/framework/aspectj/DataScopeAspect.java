@@ -26,6 +26,8 @@ import com.itxinfei.crm.framework.web.service.TokenService;
 @Aspect
 @Component
 public class DataScopeAspect {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DataScopeAspect.class);
+
     /**
      * 全部数据权限
      */
@@ -98,7 +100,7 @@ public class DataScopeAspect {
      */
     public static void dataScopeFilter(JoinPoint joinPoint, SysUser user, String deptAlias, String userAlias)
     {
-        System.out.println("过滤数据---------------");
+        log.info("过滤数据---------------");
         StringBuilder sqlString = new StringBuilder();
 
         for (SysRole role : user.getRoles())

@@ -37,6 +37,8 @@ import com.itxinfei.crm.report.service.IReportService;
 @Service
 public class ReportServiceImpl implements IReportService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ReportServiceImpl.class);
+
     @Autowired
     private TbContractMapper contractMapper;
 
@@ -294,7 +296,7 @@ public class ReportServiceImpl implements IReportService {
             calBegin.add(Calendar.DAY_OF_MONTH, 1);
             allDate.add(sdf.format(calBegin.getTime()));
         }
-        System.out.println("时间==" + allDate);
+        log.info("时间==" + allDate);
         return allDate;
     }
 
@@ -406,7 +408,7 @@ public class ReportServiceImpl implements IReportService {
             result.setContractNum(contractNum.get());
             result.setSalesAmount(saleAmount.get());
         }catch (Exception e) {
-            e.printStackTrace();
+            log.error("获取首页基本数据失败", e);
             return null;
         }
         //5 返回结果集对象

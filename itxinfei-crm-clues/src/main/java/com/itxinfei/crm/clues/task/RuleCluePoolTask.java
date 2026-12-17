@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 @Component("ruleCluesPoolTask")
 public class RuleCluePoolTask {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RuleCluePoolTask.class);
 
     @Autowired
     private ITbClueService tbClueService;
@@ -26,7 +27,7 @@ public class RuleCluePoolTask {
         if(tbClue!=null){
            tbClueService.updateStatus(tbClue.getId(), TbClue.StatusType.RECOVERY.getValue());
         }
-        System.out.println("-------------recovery"+tbClue );
+        log.info("-------------recovery" + tbClue);
     }
 
 
@@ -37,7 +38,7 @@ public class RuleCluePoolTask {
 //            tbClue.setStatus("3");
 //            tbClueService.updateTbClue(tbClue);
         }
-        System.out.println("-------------warn"+tbClue);
+        log.info("-------------warn" + tbClue);
     }
 
 }

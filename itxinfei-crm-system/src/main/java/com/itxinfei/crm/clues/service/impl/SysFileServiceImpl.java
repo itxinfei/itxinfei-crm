@@ -92,7 +92,7 @@ public class SysFileServiceImpl implements ISysFileService{
 			 */
 			return ajax;
 		}catch(Exception e){
-			e.printStackTrace();
+			log.error("文件上传至Minio失败", e);
 			return AjaxResult.error("上传失败");
 		}finally {
 			//防止内存泄漏
