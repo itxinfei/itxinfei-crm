@@ -21,8 +21,8 @@
         </el-select>
       </el-form-item>
       <el-form-item class="search-btn wp-50">
-        <el-button class="cus-search-btn" type="primary" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button class="cus-reset-btn" size="mini" @click="resetQuery">重置</el-button>
+        <el-button class="cus-search-btn" type="primary" size="small" @click="handleQuery">搜索</el-button>
+        <el-button class="cus-reset-btn" size="small" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
@@ -33,11 +33,11 @@
           type="primary"
           plain
           icon="el-icon-plus"
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
       </el-col>
-      <right-toolbar :show-search.sync="showSearch" @queryTable="getList" />
+      <right-toolbar v-model:show-search="showSearch" @queryTable="getList" />
     </el-row> -->
     <div class="cus-btn-box">
       <div class="cus-btn-con">
@@ -46,7 +46,7 @@
           class="primary-btn"
           type="primary"
           plain
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
       </div>
@@ -64,28 +64,28 @@
       <el-table-column prop="orderNum" label="排序" min-width="150" />
       <el-table-column prop="status" label="状态" :formatter="statusFormat" min-width="150" />
       <el-table-column label="创建时间" align="center" prop="createTime" min-width="200">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
       <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width" min-width="120">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <el-button
             v-hasPermi="['system:dept:edit']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleUpdate(scope.row)"
           >修改</el-button>
           <el-button
             v-hasPermi="['system:dept:add']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleAdd(scope.row)"
           >新增</el-button>
           <el-button
             v-if="scope.row.parentId != 0"
             v-hasPermi="['system:dept:remove']"
-            size="mini"
+            size="small"
             type="text"
             class="del-text"
             @click="handleDelete(scope.row)"
@@ -95,7 +95,7 @@
     </el-table>
 
     <!-- 添加或修改部门对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" v-model="open" width="600px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
         <!-- <el-row> -->
         <!-- <el-col  :span="24"> -->
@@ -151,8 +151,8 @@
 
 <script>
 import { listDept, getDept, delDept, addDept, updateDept, listDeptExcludeChild } from '@/api/system/dept'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 
 export default {
   name: 'Dept',

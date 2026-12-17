@@ -177,7 +177,6 @@ export default {
   components: {
     AddOrUpdate
   },
-  filters: {},
   data () {
     return {
       addOrUpdateVisible: false,
@@ -395,7 +394,7 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import "~@/assets/styles/modules/clue-details.scss";
+@import "../../../../assets/styles/modules/clue-details.scss";
 .pt20{
   padding-top: 20px !important;
 }

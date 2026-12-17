@@ -1,6 +1,6 @@
 <template>
   <!-- 添加或修改商机管理对话框 -->
-  <el-dialog :title="!form.id ? '添加商机' : '修改商机'" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog :title="!form.id ? '添加商机' : '修改商机'" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <el-form-item label="客户姓名" prop="name">
         <el-input v-model="form.name" placeholder="请输入客户姓名" maxlength="20" />
@@ -72,7 +72,6 @@ import { getBusiness, addBusiness, updateBusiness } from '@/api/business/busines
 import { provinceAndCityData, CodeToText, TextToCode } from 'element-china-area-data'
 export default {
   components: {},
-  filters: {},
   data () {
     return {
       visible: false,

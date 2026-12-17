@@ -17,7 +17,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { vuexGetters } from '@/store'
 import { allSystemNoticeListByStatus } from '@/api/system/noticeCenter'
 import { checkPermi } from '@/utils/permission'
 export default {
@@ -33,7 +33,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters([
+    ...vuexGetters([
       'name',
       'avatar'
     ])

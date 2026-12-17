@@ -602,13 +602,13 @@
   }
   .el-tree-node__expand-icon:not(.is-leaf){
     // margin-right: 8px;
-    background: url('~@/assets/images/icon-close.png') no-repeat;
+    background: url('@/assets/images/icon-close.png') no-repeat;
     width: 14px;
     height: 14px;
     background-size: 100% 100%;
     &.expanded{
       transform: none !important;
-      background: url('~@/assets/images/icon-open.png') no-repeat;
+      background: url('@/assets/images/icon-open.png') no-repeat;
       width: 14px;
       height: 14px;
       background-size: 100% 100%;
@@ -627,19 +627,19 @@
         &.is-leaf{
           width: 16px;
           height: 16px;
-          background: url('~@/assets/images/icon-tree-leaf.png') no-repeat;
+          background: url('@/assets/images/icon-tree-leaf.png') no-repeat;
           background-size: 100% 100%;
         }
       }
       .el-tree-node__expand-icon:not(.is-leaf){
         // margin-right: 8px;
-        background: url('~@/assets/images/icon-tree-close.png') no-repeat;
+        background: url('@/assets/images/icon-tree-close.png') no-repeat;
         width: 16px;
         height: 16px;
         background-size: 100% 100%;
         &.expanded{
           transform: none !important;
-          background: url('~@/assets/images/icon-tree-open.png') no-repeat;
+          background: url('@/assets/images/icon-tree-open.png') no-repeat;
           width: 16px;
           height: 16px;
           background-size: 100% 100%;

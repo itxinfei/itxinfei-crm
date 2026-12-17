@@ -1,6 +1,6 @@
 <template>
   <!-- 添加或修改线索管理对话框 -->
-  <el-dialog :title="!form.id ? '添加课程' : '修改课程'" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog :title="!form.id ? '添加课程' : '修改课程'" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <el-form-item label="课程学科" prop="subject">
         <el-select v-model="form.subject" placeholder="请选择课程学科">
@@ -45,7 +45,6 @@ import { isVerification } from '@/utils/validate'
 import { getCourse, addCourse, updateCourse } from '@/api/clues/course'
 export default {
   components: {},
-  filters: {},
   data () {
     return {
       visible: false,

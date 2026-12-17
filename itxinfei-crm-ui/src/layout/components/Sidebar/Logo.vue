@@ -16,7 +16,7 @@
 <script>
 import logoImg from '@/assets/logo/logo.png'
 import logoMiniImg from '@/assets/logo/logo-mini.png'
-import variables from '@/assets/styles/variables.scss'
+import variables from '@/assets/styles/variables-export.ts'
 
 export default {
   name: 'SidebarLogo',

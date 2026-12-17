@@ -28,16 +28,16 @@
           <el-table-column label="创建时间" prop="createTime" sortable align="center" />
           <el-table-column label="手机号码" prop="phonenumber" align="center" />
           <el-table-column label="操作" align="center">
-            <template slot-scope="{ row }">
-              <el-button type="text" size="mini" @click="goDetail(row)">处 理</el-button>
+            <template v-slot="{ row }">
+              <el-button type="text" size="small" @click="goDetail(row)">处 理</el-button>
             </template>
           </el-table-column>
         </el-table>
         <pagination
           v-show="total > 0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>
@@ -45,7 +45,7 @@
     </div>
 
     <!-- 有关处理和详情的弹框 -->
-    <el-dialog v-if="visible" :title="title" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+    <el-dialog v-if="visible" :title="title" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
         <el-form-item class="wp-100" label="手机号码">
           <span class="des">{{ form.phonenumber }}</span>
@@ -84,8 +84,8 @@ import mixinViewModule from '@/mixins/view-module'
 import { getDevApiTransferList, queryTransferAssignmentByUserIdAndTransferUserId } from '@/api/transferManage/transfer.js'
 import { treeselect } from '@/api/system/dept'
 import { listUserSelect } from '@/api/system/user'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 
 export default {
   components: {

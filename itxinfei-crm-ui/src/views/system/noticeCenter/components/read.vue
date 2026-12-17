@@ -6,22 +6,22 @@
           <el-table-column label="序号" align="center" type="index" width="75" />
           <el-table-column label="发信人" prop="createBy" align="center" />
           <el-table-column label="内容" prop="noticeContent" align="center">
-            <template slot-scope="{ row }">
+            <template v-slot="{ row }">
               <span v-html="row.noticeContent"></span>
             </template>
           </el-table-column>
           <el-table-column label="通知时间" prop="createTime" sortable align="center" />
           <el-table-column label="操作" align="center">
-            <template slot-scope="{ row }">
-              <el-button type="text" size="mini" @click="seeRead(row)">查看</el-button>
+            <template v-slot="{ row }">
+              <el-button type="text" size="small" @click="seeRead(row)">查看</el-button>
             </template>
           </el-table-column>
         </el-table>
         <pagination
           v-show="total > 0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>

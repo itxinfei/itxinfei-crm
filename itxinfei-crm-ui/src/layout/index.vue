@@ -19,8 +19,8 @@
 import RightPanel from '@/components/RightPanel'
 import { AppMain, Navbar, Settings, Sidebar, TagsView } from './components'
 import ResizeMixin from './mixin/ResizeHandler'
-import { mapState } from 'vuex'
-import variables from '@/assets/styles/variables.scss'
+import { vuexMapState } from '@/store'
+import variables from '@/assets/styles/variables-export.ts'
 
 export default {
   name: 'Layout',
@@ -34,7 +34,7 @@ export default {
   },
   mixins: [ResizeMixin],
   computed: {
-    ...mapState({
+    ...vuexMapState({
       theme: state => state.settings.theme,
       sideTheme: state => state.settings.sideTheme,
       sidebar: state => state.app.sidebar,
@@ -64,8 +64,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~@/assets/styles/mixin.scss";
-  @import "~@/assets/styles/variables.scss";
+  @import "../assets/styles/mixin.scss";
+  @import "../assets/styles/variables.scss";
 
   .app-wrapper {
     @include clearfix;

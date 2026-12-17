@@ -170,16 +170,16 @@
             class-name="small-padding fixed-width"
             min-width="120"
           >
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
                 v-hasPermi="['clues:course:edit']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="addOrUpdateHandle(scope.row.id)"
               >修改</el-button>
               <el-button
                 v-hasPermi="['clues:course:remove']"
-                size="mini"
+                size="small"
                 type="text"
                 class="del-text"
                 @click="handleDelete(scope.row.id)"
@@ -191,8 +191,8 @@
         <pagination
           v-show="total > 0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>

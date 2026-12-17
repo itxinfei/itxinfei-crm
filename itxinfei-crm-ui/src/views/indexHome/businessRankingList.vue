@@ -29,7 +29,7 @@
       <el-scrollbar style="height:100%;width: 98%;">
         <el-table :data="chennlData" style="width: 96%;margin: 0 auto;" :default-sort="{ prop: 'saleNum', order: 'descending' }">
           <el-table-column prop="id" label="排名" align="center" width="80">
-            <template slot-scope="{ row }">
+            <template v-slot="{ row }">
               <div class="nomal">
                 <span class="base-span" :class="{ 'active-one': row.chennlId === 1, 'active-two': row.chennlId === 2, 'active-three': row.chennlId === 3 }">{{ row.chennlId }}</span>
               </div>

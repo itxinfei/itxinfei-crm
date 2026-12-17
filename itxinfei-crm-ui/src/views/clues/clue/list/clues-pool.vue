@@ -74,24 +74,24 @@
           <el-table-column label="手机号" align="center" prop="phone" :formatter="phoneFormat" />
           <el-table-column label="渠道来源" align="center" prop="channel" :formatter="channelOptionsFormat" />
           <el-table-column label="活动名称" align="center">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ scope.row.activityName }}</span>
             </template>
           </el-table-column>
           <el-table-column label="创建时间" align="center" min-width="140" prop="createTime" sortable>
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
             </template>
           </el-table-column>
           <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width" width="180">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
-                size="mini"
+                size="small"
                 type="text"
                 @click="followHandle(scope.row.id,'pool')"
               >查看</el-button>
               <el-button
-                size="mini"
+                size="small"
                 type="text"
                 @click="allotHandle(scope.row.id)"
               >捞取</el-button>
@@ -102,8 +102,8 @@
         <pagination
           v-show="total>0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>
@@ -113,7 +113,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { vuexGetters } from '@/store'
 import mixinViewModule from '@/mixins/view-module'
 import { listCluePool, gainClue } from '@/api/clues/clue'
 export default {
@@ -144,7 +144,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(['name', 'userId'])
+    ...vuexGetters(['name', 'userId'])
   },
   watch: {
     createTime (val) {

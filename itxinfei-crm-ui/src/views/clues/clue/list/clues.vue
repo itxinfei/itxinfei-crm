@@ -99,12 +99,12 @@
           <el-table-column label="手机号" align="center" prop="phone" min-width="100" />
           <el-table-column label="渠道来源" align="center" prop="channel" min-width="100" :formatter="channelOptionsFormat" />
           <!-- <el-table-column label="活动信息" align="center" show-overflow-tooltip min-width="120">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>[{{ scope.row.activityId }}]活动缺少字段</span>
             </template>
           </el-table-column> -->
           <el-table-column label="创建时间" align="center" min-width="140" prop="createTime" sortable>
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
             </template>
           </el-table-column>
@@ -129,29 +129,29 @@
             filter-placement="bottom-end"
           />
           <el-table-column label="下次跟进时间" align="center" min-width="140" prop="nextTime" sortable>
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ parseTime(scope.row.nextTime, '{y}-{m}-{d} {h}:{i}') }}</span>
             </template>
           </el-table-column>
           <el-table-column fixed="right" label="操作" align="center" min-width="120" class-name="small-padding fixed-width">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
                 v-hasPermi="['clues:clue:info']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="followHandle(scope.row.id,'info')"
               >查看</el-button>
               <el-button
                 v-if="(scope.row.status==1 || scope.row.status==2) && scope.row.owner==name"
                 v-hasPermi="['clues:record:add']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="followHandle(scope.row.id,'follow')"
               >跟进</el-button>
               <el-button
                 v-if="scope.row.status==1"
                 v-hasPermi="['clues:clue:assignment']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="allotHandle(scope.row.id)"
               >分配</el-button>
@@ -162,8 +162,8 @@
         <pagination
           v-show="total>0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>
@@ -179,7 +179,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { vuexGetters } from '@/store'
 import mixinViewModule from '@/mixins/view-module'
 import { listClue, delClue } from '@/api/clues/clue'
 import AddOrUpdate from './../operation/add-or-update-clues'
@@ -228,7 +228,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(['name'])
+    ...vuexGetters(['name'])
   },
   watch: {
     createTime (val) {

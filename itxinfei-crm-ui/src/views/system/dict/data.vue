@@ -31,8 +31,8 @@
         </el-select>
       </el-form-item>
       <el-form-item class="search-btn">
-        <el-button class="cus-search-btn" type="primary" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button class="cus-reset-btn" size="mini" @click="resetQuery">重置</el-button>
+        <el-button class="cus-search-btn" type="primary" size="small" @click="handleQuery">搜索</el-button>
+        <el-button class="cus-reset-btn" size="small" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
@@ -43,7 +43,7 @@
           type="primary"
           plain
           icon="el-icon-plus"
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
       </el-col>
@@ -53,7 +53,7 @@
           type="success"
           plain
           icon="el-icon-edit"
-          size="mini"
+          size="small"
           :disabled="single"
           @click="handleUpdate"
         >修改</el-button>
@@ -64,7 +64,7 @@
           type="danger"
           plain
           icon="el-icon-delete"
-          size="mini"
+          size="small"
           :disabled="multiple"
           @click="handleDelete"
         >删除</el-button>
@@ -75,11 +75,11 @@
           type="warning"
           plain
           icon="el-icon-download"
-          size="mini"
+          size="small"
           @click="handleExport"
         >导出</el-button>
       </el-col>
-      <right-toolbar :show-search.sync="showSearch" @queryTable="getList" />
+      <right-toolbar v-model:show-search="showSearch" @queryTable="getList" />
     </el-row> -->
     <div class="cus-btn-box">
       <div class="cus-btn-con">
@@ -88,7 +88,7 @@
           type="primary"
           class="primary-btn"
           plain
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
         <el-button
@@ -96,7 +96,7 @@
           type="success"
           class="default-btn"
           plain
-          size="mini"
+          size="small"
           :disabled="single"
           @click="handleUpdate"
         >修改</el-button>
@@ -105,7 +105,7 @@
           type="danger"
           class="default-btn"
           plain
-          size="mini"
+          size="small"
           :disabled="multiple"
           @click="handleDelete"
         >删除</el-button>
@@ -114,7 +114,7 @@
           type="warning"
           class="default-btn"
           plain
-          size="mini"
+          size="small"
           @click="handleExport"
         >导出</el-button>
       </div>
@@ -129,21 +129,21 @@
       <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat" />
       <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
       <el-table-column label="创建时间" align="center" prop="createTime" width="180">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
       <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <el-button
             v-hasPermi="['system:dict:edit']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleUpdate(scope.row)"
           >修改</el-button>
           <el-button
             v-hasPermi="['system:dict:remove']"
-            size="mini"
+            size="small"
             type="text"
             class="del-text"
             @click="handleDelete(scope.row)"
@@ -155,13 +155,13 @@
     <pagination
       v-show="total>0"
       :total="total"
-      :page.sync="queryParams.pageNum"
-      :limit.sync="queryParams.pageSize"
+      v-model:page="queryParams.pageNum"
+      v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
 
     <!-- 添加或修改参数配置对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="618px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" v-model="open" width="618px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="字典类型">
           <el-input v-model="form.dictType" :disabled="true" />

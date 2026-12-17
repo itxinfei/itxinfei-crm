@@ -4,7 +4,7 @@
       v-bind="$attrs"
       width="980px"
       :modal-append-to-body="false"
-      v-on="$listeners"
+      v-on="$attrs"
       @open="onOpen"
       @close="onClose"
     >
@@ -12,7 +12,7 @@
         选择图标
         <el-input
           v-model="key"
-          size="mini"
+          size="small"
           :style="{width: '260px'}"
           placeholder="请输入图标名称"
           prefix-icon="el-icon-search"

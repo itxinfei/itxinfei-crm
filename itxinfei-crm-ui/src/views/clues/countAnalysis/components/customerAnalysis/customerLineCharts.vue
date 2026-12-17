@@ -212,7 +212,7 @@ export default {
         window.addEventListener('resize', () => {
           myChart.resize()
         })
-        this.$once('hook:beforeDestroy', () => {
+        this.$once('hook:beforeUnmount', () => {
           window.removeEventListener('resize', () => {
             myChart.resize()
           })

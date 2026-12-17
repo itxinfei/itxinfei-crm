@@ -2,19 +2,18 @@
  * 操作权限处理
  * Copyright (c) 2019 itxinfei-crm
  */
- 
 import store from '@/store'
 
 export default {
-  inserted(el, binding, vnode) {
+  mounted(el: any, binding: any) {
     const { value } = binding
-    const all_permission = "*:*:*";
+    const all_permission = '*:*:*'
     const permissions = store.getters && store.getters.permissions
 
     if (value && value instanceof Array && value.length > 0) {
       const permissionFlag = value
 
-      const hasPermissions = permissions.some(permission => {
+      const hasPermissions = permissions.some((permission: string) => {
         return all_permission === permission || permissionFlag.includes(permission)
       })
 
@@ -22,7 +21,7 @@ export default {
         el.parentNode && el.parentNode.removeChild(el)
       }
     } else {
-      throw new Error(`请设置操作权限标签值`)
+      throw new Error('请设置操作权限标签值')
     }
   }
 }

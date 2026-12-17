@@ -1,6 +1,6 @@
 <template>
   <!-- 添加或修改线索管理对话框 -->
-  <el-dialog :title="!form.id ? '添加活动' : '修改活动'" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog :title="!form.id ? '添加活动' : '修改活动'" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <el-form-item label="渠道来源" prop="channel">
         <el-select v-model="form.channel" placeholder="请选择渠道来源">
@@ -81,7 +81,6 @@
 import { getActivity, addActivity, updateActivity } from '@/api/clues/activity'
 export default {
   components: {},
-  filters: {},
   data () {
     return {
       visible: false,

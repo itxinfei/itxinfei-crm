@@ -75,8 +75,8 @@
               />
             </el-form-item>
             <el-form-item class="search-btn wp-100">
-              <el-button class="cus-search-btn" type="primary" size="mini" @click="handleQuery">搜索</el-button>
-              <el-button class="cus-reset-btn" size="mini" @click="resetQuery">重置</el-button>
+              <el-button class="cus-search-btn" type="primary" size="small" @click="handleQuery">搜索</el-button>
+              <el-button class="cus-reset-btn" size="small" @click="resetQuery">重置</el-button>
             </el-form-item>
           </el-form>
 
@@ -90,7 +90,7 @@
                 type="primary"
                 class="primary-btn"
                 plain
-                size="mini"
+                size="small"
                 @click="handleAdd"
               >新增</el-button>
               <el-button
@@ -98,7 +98,7 @@
                 type="success"
                 class="default-btn"
                 plain
-                size="mini"
+                size="small"
                 :disabled="single"
                 @click="handleUpdate"
               >修改</el-button>
@@ -107,7 +107,7 @@
                 type="danger"
                 class="default-btn"
                 plain
-                size="mini"
+                size="small"
                 :disabled="multiple"
                 @click="handleDelete"
               >删除</el-button>
@@ -115,7 +115,7 @@
                 v-hasPermi="['system:user:import']"
                 type="info"
                 plain
-                size="mini"
+                size="small"
                 class="default-btn"
                 @click="handleImport"
               >导入</el-button>
@@ -123,7 +123,7 @@
                 v-hasPermi="['system:user:export']"
                 type="warning"
                 plain
-                size="mini"
+                size="small"
                 class="default-btn"
                 @click="handleExport"
               >导出</el-button>
@@ -137,7 +137,7 @@
             <el-table-column v-if="columns[3].visible" key="deptName" label="部门" align="center" prop="dept.deptName" :show-overflow-tooltip="true" />
             <el-table-column v-if="columns[4].visible" key="phonenumber" label="手机号码" align="center" prop="phonenumber" width="120" />
             <el-table-column v-if="columns[5].visible" key="status" label="状态" align="center">
-              <template slot-scope="scope">
+              <template v-slot="scope">
                 <el-switch
                   v-model="scope.row.status"
                   active-value="0"
@@ -147,7 +147,7 @@
               </template>
             </el-table-column>
             <el-table-column v-if="columns[6].visible" label="创建时间" align="center" prop="createTime" width="160">
-              <template slot-scope="scope">
+              <template v-slot="scope">
                 <span>{{ parseTime(scope.row.createTime) }}</span>
               </template>
             </el-table-column>
@@ -157,24 +157,24 @@
               width="160"
               class-name="small-padding fixed-width"
             >
-              <template slot-scope="scope">
+              <template v-slot="scope">
                 <el-button
                   v-hasPermi="['system:user:edit']"
-                  size="mini"
+                  size="small"
                   type="text"
                   @click="handleUpdate(scope.row)"
                 >修改</el-button>
                 <el-button
                   v-if="scope.row.userId !== 1"
                   v-hasPermi="['system:user:remove']"
-                  size="mini"
+                  size="small"
                   type="text"
                   class="del-text"
                   @click="handleDelete(scope.row)"
                 >删除</el-button>
                 <el-button
                   v-hasPermi="['system:user:resetPwd']"
-                  size="mini"
+                  size="small"
                   type="text"
                   @click="handleResetPwd(scope.row)"
                 >重置</el-button>
@@ -185,8 +185,8 @@
           <pagination
             v-show="total>0"
             :total="total"
-            :page.sync="queryParams.pageNum"
-            :limit.sync="queryParams.pageSize"
+            v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize"
             @pagination="getList"
           />
         </div>
@@ -199,7 +199,7 @@
               type="primary"
               plain
               icon="el-icon-plus"
-              size="mini"
+              size="small"
               @click="handleAdd"
             >新增</el-button>
           </el-col>
@@ -209,7 +209,7 @@
               type="success"
               plain
               icon="el-icon-edit"
-              size="mini"
+              size="small"
               :disabled="single"
               @click="handleUpdate"
             >修改</el-button>
@@ -220,7 +220,7 @@
               type="danger"
               plain
               icon="el-icon-delete"
-              size="mini"
+              size="small"
               :disabled="multiple"
               @click="handleDelete"
             >删除</el-button>
@@ -231,7 +231,7 @@
               type="info"
               plain
               icon="el-icon-upload2"
-              size="mini"
+              size="small"
               @click="handleImport"
             >导入</el-button>
           </el-col>
@@ -241,11 +241,11 @@
               type="warning"
               plain
               icon="el-icon-download"
-              size="mini"
+              size="small"
               @click="handleExport"
             >导出</el-button>
           </el-col>
-          <right-toolbar :show-search.sync="showSearch" :columns="columns" @queryTable="getList" />
+          <right-toolbar v-model:show-search="showSearch" :columns="columns" @queryTable="getList" />
         </el-row> -->
 
 
@@ -253,7 +253,7 @@
     </el-row>
 
     <!-- 添加或修改参数配置对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="618px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" v-model="open" width="618px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
         <el-form-item label="用户昵称" prop="nickName">
           <el-input v-model="form.nickName" placeholder="请输入用户昵称" />
@@ -325,7 +325,7 @@
     </el-dialog>
 
     <!-- 用户导入对话框 -->
-    <el-dialog :title="upload.title" :visible.sync="upload.open" width="400px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body :close-on-click-modal="false">
       <el-upload
         ref="upload"
         :limit="1"
@@ -361,8 +361,8 @@
 import { listUser, getUser, delUser, addUser, updateUser, exportUser, resetUserPwd, changeUserStatus, importTemplate } from '@/api/system/user'
 import { getToken } from '@/utils/auth'
 import { treeselect } from '@/api/system/dept'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 
 export default {
   name: 'User',

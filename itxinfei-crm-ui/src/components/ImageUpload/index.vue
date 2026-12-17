@@ -30,7 +30,7 @@
         </div>
       </div>
     </el-upload>
-    <el-dialog :visible.sync="dialogVisible" title="预览" width="800" append-to-body>
+    <el-dialog v-model="dialogVisible" title="预览" width="800" append-to-body>
       <img :src="value" style="display: block; max-width: 100%; margin: 0 auto;">
     </el-dialog>
   </div>

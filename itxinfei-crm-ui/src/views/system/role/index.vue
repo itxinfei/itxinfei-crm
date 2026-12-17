@@ -47,8 +47,8 @@
         />
       </el-form-item>
       <el-form-item class="search-btn wp-100">
-        <el-button type="primary" class="cus-search-btn" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button class="cus-reset-btn" size="mini" @click="resetQuery">重置</el-button>
+        <el-button type="primary" class="cus-search-btn" size="small" @click="handleQuery">搜索</el-button>
+        <el-button class="cus-reset-btn" size="small" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
@@ -59,7 +59,7 @@
           type="primary"
           plain
           icon="el-icon-plus"
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
       </el-col>
@@ -70,7 +70,7 @@
           type="success"
           plain
           icon="el-icon-edit"
-          size="mini"
+          size="small"
           :disabled="single"
           @click="handleUpdate"
         >修改</el-button>
@@ -81,7 +81,7 @@
           type="danger"
           plain
           icon="el-icon-delete"
-          size="mini"
+          size="small"
           :disabled="multiple"
           @click="handleDelete"
         >删除</el-button>
@@ -92,7 +92,7 @@
           type="warning"
           plain
           icon="el-icon-download"
-          size="mini"
+          size="small"
           @click="handleExport"
         >导出</el-button>
       </el-col>
@@ -106,14 +106,14 @@
           v-hasPermi="['system:role:add']"
           class="primary-btn"
           plain
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
         <el-button
           v-hasPermi="['system:role:edit']"
           class="default-btn"
           plain
-          size="mini"
+          size="small"
           :disabled="single"
           @click="handleUpdate"
         >修改</el-button>
@@ -121,7 +121,7 @@
           v-hasPermi="['system:role:remove']"
           class="default-btn"
           plain
-          size="mini"
+          size="small"
           :disabled="multiple"
           @click="handleDelete"
         >删除</el-button>
@@ -129,7 +129,7 @@
           v-hasPermi="['system:role:export']"
           class="default-btn"
           plain
-          size="mini"
+          size="small"
           @click="handleExport"
         >导出</el-button>
       </div>
@@ -142,7 +142,7 @@
       <el-table-column label="权限字符" prop="roleKey" :show-overflow-tooltip="true" min-width="150" />
       <el-table-column label="显示顺序" prop="roleSort" min-width="100" />
       <el-table-column label="状态" align="center" min-width="100">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <el-switch
             v-model="scope.row.status"
             active-value="0"
@@ -152,27 +152,27 @@
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" min-width="180">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
       <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width" min-width="180">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <el-button
             v-hasPermi="['system:role:edit']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleUpdate(scope.row)"
           >修改</el-button>
           <el-button
             v-hasPermi="['system:role:edit']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleDataScope(scope.row)"
           >数据权限</el-button>
           <el-button
             v-hasPermi="['system:role:remove']"
-            size="mini"
+            size="small"
             type="text"
             class="del-text"
             @click="handleDelete(scope.row)"
@@ -184,13 +184,13 @@
     <pagination
       v-show="total>0"
       :total="total"
-      :page.sync="queryParams.pageNum"
-      :limit.sync="queryParams.pageSize"
+      v-model:page="queryParams.pageNum"
+      v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
 
     <!-- 添加或修改角色配置对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="618px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" v-model="open" width="618px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" :model="form" :rules="rules" class="cus-search-box cus-dialog-form-box">
         <el-form-item label="角色名称" prop="roleName">
           <el-input v-model="form.roleName" placeholder="请输入角色名称" />
@@ -236,7 +236,7 @@
     </el-dialog>
 
     <!-- 分配角色数据权限对话框 -->
-    <el-dialog :title="title" :visible.sync="openDataScope" width="618px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" v-model="openDataScope" width="618px" append-to-body :close-on-click-modal="false">
       <el-form :model="form" class="cus-search-box cus-dialog-form-box">
         <el-form-item label="角色名称">
           <el-input v-model="form.roleName" :disabled="true" />

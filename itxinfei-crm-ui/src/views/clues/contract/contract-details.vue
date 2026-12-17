@@ -59,7 +59,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { vuexGetters } from '@/store'
 import { getContract } from '@/api/contract/contract'
 import { listCourseSelect } from '@/api/clues/course'
 import PreviewPdf from '@/components/PreviewPdf'
@@ -67,7 +67,6 @@ export default {
   components: {
     PreviewPdf
   },
-  filters: {},
   data () {
     return {
       addOrUpdateVisible: false,
@@ -88,7 +87,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(['name']),
+    ...vuexGetters(['name']),
     rules () {
       return {
 
@@ -160,7 +159,7 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import "~@/assets/styles/modules/clue-details.scss";
+@import "../../../../assets/styles/modules/clue-details.scss";
 .customer-detail-box{
   .flow-box{
     padding: 58px 120px 0 97px !important;

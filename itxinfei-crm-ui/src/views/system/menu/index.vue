@@ -22,8 +22,8 @@
       </el-form-item>
       <el-form-item class="reset-form-item" />
       <el-form-item class="search-btn reset-form-item">
-        <el-button class="cus-search-btn" type="primary" size="mini" @click="handleQuery">搜索</el-button>
-        <el-button class="cus-reset-btn" size="mini" @click="resetQuery">重置</el-button>
+        <el-button class="cus-search-btn" type="primary" size="small" @click="handleQuery">搜索</el-button>
+        <el-button class="cus-reset-btn" size="small" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
@@ -34,11 +34,11 @@
           type="primary"
           plain
           icon="el-icon-plus"
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
       </el-col>
-      <right-toolbar :show-search.sync="showSearch" @queryTable="getList" />
+      <right-toolbar v-model:show-search="showSearch" @queryTable="getList" />
     </el-row> -->
     <div class="cus-btn-box">
       <div class="cus-btn-con">
@@ -47,7 +47,7 @@
           class="primary-btn"
           type="primary"
           plain
-          size="mini"
+          size="small"
           @click="handleAdd"
         >新增</el-button>
       </div>
@@ -62,7 +62,7 @@
     >
       <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" min-width="160" />
       <el-table-column prop="icon" label="图标" align="center" min-width="100">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <svg-icon :icon-class="scope.row.icon" />
         </template>
       </el-table-column>
@@ -71,27 +71,27 @@
       <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true" min-width="200" />
       <el-table-column prop="status" label="状态" :formatter="statusFormat" min-width="100" />
       <el-table-column label="创建时间" align="center" prop="createTime" min-width="160">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
       <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width" min-width="120">
-        <template slot-scope="scope">
+        <template v-slot="scope">
           <el-button
             v-hasPermi="['system:menu:edit']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleUpdate(scope.row)"
           >修改</el-button>
           <el-button
             v-hasPermi="['system:menu:add']"
-            size="mini"
+            size="small"
             type="text"
             @click="handleAdd(scope.row)"
           >新增</el-button>
           <el-button
             v-hasPermi="['system:menu:remove']"
-            size="mini"
+            size="small"
             type="text"
             class="del-text"
             @click="handleDelete(scope.row)"
@@ -101,7 +101,7 @@
     </el-table>
 
     <!-- 添加或修改菜单对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="618px" append-to-body :close-on-click-modal="false">
+    <el-dialog :title="title" v-model="open" width="618px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-row>
           <el-col :span="24">
@@ -221,8 +221,8 @@
 
 <script>
 import { listMenu, getMenu, delMenu, addMenu, updateMenu } from '@/api/system/menu'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 import IconSelect from '@/components/IconSelect'
 
 export default {

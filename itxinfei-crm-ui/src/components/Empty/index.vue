@@ -8,7 +8,6 @@
 <script>
 export default {
   components: {},
-  filters: {},
   props: {
     boxHeight: {
       type: Number,

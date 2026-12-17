@@ -1,6 +1,6 @@
 <template>
   <!-- 分配线索对话框 -->
-  <el-dialog title="分配线索" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog title="分配线索" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <div class="tip-box">
       您选择了 <span class="num">{{ form.id.length }}</span> 个线索，请选择人员进行分配
     </div>
@@ -30,13 +30,12 @@
 import { assignmentClue } from '@/api/clues/clue'
 import { treeselect } from '@/api/system/dept'
 import { listUserSelect } from '@/api/system/user'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 export default {
   components: {
     Treeselect
   },
-  filters: {},
   data () {
     return {
       visible: false,

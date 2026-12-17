@@ -38,7 +38,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { vuexGetters } from '@/store'
 import Breadcrumb from '@/components/Breadcrumb'
 import Hamburger from '@/components/Hamburger'
 // import Screenfull from '@/components/Screenfull'
@@ -54,7 +54,7 @@ export default {
     // Search
   },
   computed: {
-    ...mapGetters([
+    ...vuexGetters([
       'sidebar',
       'avatar',
       'device'

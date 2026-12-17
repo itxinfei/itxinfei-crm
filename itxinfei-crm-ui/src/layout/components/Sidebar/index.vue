@@ -25,17 +25,17 @@
 </template>
 
 <script>
-import { mapGetters, mapState } from 'vuex'
+import { vuexGetters, vuexMapState } from '@/store'
 import Logo from './Logo'
 import Exit from './Exit'
 import SidebarItem from './SidebarItem'
-import variables from '@/assets/styles/variables.scss'
+import variables from '@/assets/styles/variables-export.ts'
 
 export default {
   components: { SidebarItem, Logo, Exit },
   computed: {
-    ...mapState(['settings']),
-    ...mapGetters(['sidebarRouters', 'sidebar']),
+    ...vuexMapState(['settings']),
+    ...vuexGetters(['sidebarRouters', 'sidebar']),
     activeMenu () {
       const route = this.$route
       const { meta, path } = route

@@ -49,7 +49,7 @@
             <el-table-column label="归属人" align="center" prop="owner" />
             <el-table-column label="渠道来源" align="center" prop="channel" :formatter="channelOptionsFormat" />
             <el-table-column label="活动详情" align="center" prop="" show-overflow-tooltip>
-              <template slot-scope="{ row }">
+              <template v-slot="{ row }">
                 <span>{{ row.code }}{{ row.info }}</span>
               </template>
             </el-table-column>
@@ -63,8 +63,8 @@
           <pagination
             v-show="total > 0"
             :total="total"
-            :page.sync="pageNum"
-            :limit.sync="pageSize"
+            v-model:page="pageNum"
+            v-model:limit="pageSize"
             @pagination="getList"
           />
         </div>
@@ -75,8 +75,8 @@
 </template>
 
 <script>
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 import Search from '@/components/common/Search.vue'
 import clueLineChart from './clueLineChart.vue'
 import clueFunnelChart from './clueFunnelChart.vue'

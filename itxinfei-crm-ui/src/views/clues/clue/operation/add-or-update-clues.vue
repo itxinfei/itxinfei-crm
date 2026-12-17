@@ -1,6 +1,6 @@
 <template>
   <!-- 添加或修改线索管理对话框 -->
-  <el-dialog :title="!form.id ? '添加线索' : '修改线索'" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog :title="!form.id ? '添加线索' : '修改线索'" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <el-form-item label="手机号" prop="phone">
         <el-input v-model="form.phone" placeholder="请输入手机号" />
@@ -62,7 +62,6 @@ import { getClue, addClue, updateClue } from '@/api/clues/clue'
 import { getActivityByChannel } from '@/api/clues/activity'
 export default {
   components: {},
-  filters: {},
   data () {
     return {
       visible: false,

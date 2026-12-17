@@ -14,7 +14,7 @@
       class="upload-file-uploader"
     >
       <!-- 上传按钮 -->
-      <el-button size="mini" type="primary">选取文件</el-button>
+      <el-button size="small" type="primary">选取文件</el-button>
       <!-- 上传提示 -->
       <div v-if="showTip" slot="tip" class="el-upload__tip">
         请上传

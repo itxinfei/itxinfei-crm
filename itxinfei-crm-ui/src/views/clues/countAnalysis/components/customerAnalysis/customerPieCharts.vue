@@ -208,7 +208,7 @@ export default {
   mounted () {
     this.getPieChart('null')
   },
-  beforeDestroy () {
+  beforeUnmount () {
     window.removeEventListener('resize', () => {
       this.myPieChart.resize()
     })

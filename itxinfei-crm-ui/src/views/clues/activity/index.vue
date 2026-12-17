@@ -129,7 +129,7 @@
           <el-table-column label="活动名称" align="center" prop="name" min-width="100" />
           <el-table-column label="活动简介" align="center" prop="info" min-width="100" show-overflow-tooltip />
           <el-table-column label="活动明细" align="center" min-width="150">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ typeFormat(scope.row) }}/{{ scope.row.type==1?scope.row.discount+'折':scope.row.vouchers+'元' }}</span>
             </template>
           </el-table-column>
@@ -138,13 +138,13 @@
             <el-table-column label="代金券" align="center" prop="vouchers" /> -->
           <!-- <el-table-column label="开始时间" align="center" prop="beginTime" min-width="140" sortable> -->
           <el-table-column label="开始时间" align="center" prop="beginTime" min-width="140" sortable>
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ parseTime(scope.row.beginTime, '{y}-{m}-{d} {h}:{i}') }}</span>
             </template>
           </el-table-column>
           <!-- <el-table-column label="开始时间" align="center" prop="beginTime" min-width="140" sortable> -->
           <el-table-column label="结束时间" align="center" prop="endTime" min-width="140" sortable>
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <span>{{ parseTime(scope.row.endTime, '{y}-{m}-{d} {h}:{i}') }}</span>
             </template>
           </el-table-column>
@@ -172,24 +172,24 @@
             :formatter="statusFormat"
           /> -->
           <el-table-column v-if="activeName!=2 && activeName!=4" fixed="right" label="操作" align="center" class-name="small-padding fixed-width" min-width="120">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
                 v-hasPermi="['clues:activity:edit']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="addOrUpdateHandle(scope.row.id)"
               >修改</el-button>
               <el-button
                 v-hasPermi="['clues:activity:remove']"
                 class="del-text"
-                size="mini"
+                size="small"
                 type="text"
                 @click="handleDelete(scope.row.id)"
               >删除</el-button>
               <!-- <el-button
                 v-if="scope.row.status==1"
                 v-hasPermi="['clues:activity:pass']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="passHandle(scope.row.id)"
               >通过</el-button>
@@ -197,7 +197,7 @@
                 v-if="scope.row.status==1"
                 v-hasPermi="['clues:activity:reject']"
                 class="del-text"
-                size="mini"
+                size="small"
                 type="text"
                 @click="rejectHandle(scope.row.id)"
               >驳回</el-button> -->
@@ -208,8 +208,8 @@
         <pagination
           v-show="total>0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>

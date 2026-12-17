@@ -1,7 +1,7 @@
-<script>
+<script lang="jsx">
+// Vue2 functional 组件迁移：Vue3 移除 functional 选项，改为普通组件 + render(h, props) 直接解构 props
 export default {
   name: 'MenuItem',
-  functional: true,
   props: {
     icon: {
       type: String,
@@ -12,8 +12,8 @@ export default {
       default: ''
     }
   },
-  render (h, context) {
-    const { icon, title } = context.props
+  render (h, props) {
+    const { icon, title } = props
     const vnodes = []
 
     if (icon) {
@@ -21,7 +21,7 @@ export default {
     }
 
     if (title) {
-      vnodes.push(<span slot="title">{(title)}</span>)
+      vnodes.push(<span>{title}</span>)
     }
     return vnodes
   }

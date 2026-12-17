@@ -33,7 +33,7 @@
         <!-- :default-sort="{ prop: 'saleNum', order: 'descending' }" -->
         <el-table :data="saleData" style="width: 96%;margin: 0 auto;">
           <el-table-column prop="id" label="排名" align="center" width="80">
-            <template slot-scope="{ row }">
+            <template v-slot="{ row }">
               <div class="nomal">
                 <span class="base-span" :class="{ 'active-one': row.saleId === 1, 'active-two': row.saleId === 2, 'active-three': row.saleId === 3 }">{{ row.saleId }}</span>
               </div>

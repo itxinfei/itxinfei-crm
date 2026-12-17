@@ -1,24 +1,22 @@
 <template>
-  <el-dialog :title="title" :visible.sync="visible" width="80%" append-to-body :close-on-click-modal="false">
+  <el-dialog :title="title" v-model="visible" width="80%" append-to-body :close-on-click-modal="false">
     <div v-loading="!loading" style="min-height: 400px">
       <div v-if="visible">
-        <pdf v-for="i in numPages" :key="i" :src="url" :page="i" />
+        <canvas v-for="i in numPages" :key="i" :ref="(el) => setCanvasRef(i, el)" />
       </div>
     </div>
-
-    <!-- <div slot="footer" class="dialog-footer">
-      <el-button class="cus-reset-btn" @click="visible = false">取 消</el-button>
-      <el-button class="cus-search-btn" @click="submitForm">确 定</el-button>
-    </div> -->
   </el-dialog>
 </template>
 
 <script>
-import pdf from 'vue-pdf'
+// vue-pdf 无 Vue3 明确支持，改用 pdfjs-dist 薄封装；组件对外接口（init / visible）与旧版一致
+import * as pdfjsLib from 'pdfjs-dist'
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
+
 export default {
-  components: {
-    pdf
-  },
+  name: 'PreviewPdf',
   props: {
     title: {
       type: String,
@@ -32,44 +30,55 @@ export default {
   data () {
     return {
       visible: false,
-      url: '',
+      loading: false,
       numPages: undefined,
-      loading: false
+      task: null,
+      canvasRefs: {}
     }
   },
-  computed: {
-
-  },
-  watch: {
-
-  },
-  created () {
-  },
-  mounted () {
-  },
   methods: {
+    setCanvasRef (pageNum, el) {
+      if (el) this.canvasRefs[pageNum] = el
+    },
     init () {
       this.loading = false
       this.numPages = undefined
-      this.url = pdf.createLoadingTask(this.pdfUrl)
+      this.task = pdfjsLib.getDocument(this.pdfUrl)
       this.getNumPages()
     },
     getNumPages () {
-      console.log('-==-getNumPages-=-=-', this.url)
-      this.url.promise.then(pdf => {
-        console.log('-==-pdf-=-=-', pdf)
+      this.task.promise.then((pdf) => {
         this.numPages = pdf.numPages
-        console.log('this.numPages', this.numPages)
         this.loading = true
+        this.renderPages(pdf)
       }).catch(() => {
-        // console.error('pdf加载失败')
         this.loading = true
         this.$message.error('合同附件加载失败')
       })
+    },
+    renderPages (pdf) {
+      for (let i = 1; i <= this.numPages; i++) {
+        pdf.getPage(i).then((page) => {
+          const canvas = this.canvasRefs[i]
+          if (!canvas) return
+          const ctx = canvas.getContext('2d')
+          const viewport = page.getViewport({ scale: 1.2 })
+          canvas.height = viewport.height
+          canvas.width = viewport.width
+          page.render({ canvasContext: ctx, viewport })
+        })
+      }
     }
+  },
+  beforeUnmount () {
+    this.canvasRefs = {}
   }
 }
 </script>
-<style lang="scss" scoped>
 
+<style lang="scss" scoped>
+canvas {
+  display: block;
+  margin: 0 auto 12px;
+}
 </style>

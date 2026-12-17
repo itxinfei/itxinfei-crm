@@ -40,16 +40,16 @@
           <el-table-column label="创建时间" sortable align="center" />
           <el-table-column label="状态" align="center" />
           <el-table-column label="操作" align="center">
-            <template slot-scope="{ row }">
-              <el-button type="text" size="mini" @click="goDetail(row)">处理</el-button>
+            <template v-slot="{ row }">
+              <el-button type="text" size="small" @click="goDetail(row)">处理</el-button>
             </template>
           </el-table-column>
         </el-table>
         <pagination
           v-show="total > 0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>

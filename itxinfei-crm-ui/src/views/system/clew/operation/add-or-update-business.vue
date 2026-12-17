@@ -1,6 +1,6 @@
 <template>
   <!-- 添加或修改线索管理对话框 -->
-  <el-dialog :title="!form.id ? ('添加'+(ruleType==='1'?'商机':'线索')+'规则') : ('修改'+(ruleType==='1'?'商机':'线索')+'规则')" :visible.sync="visible" width="80%" append-to-body :modal-append-to-body="false" :close-on-click-modal="false">
+  <el-dialog :title="!form.id ? ('添加'+(ruleType==='1'?'商机':'线索')+'规则') : ('修改'+(ruleType==='1'?'商机':'线索')+'规则')" v-model="visible" width="80%" append-to-body :modal-append-to-body="false" :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <div class="rule-box">
         <div class="title-box">{{ ruleType==='1'?'商机':'线索' }}条件</div>
@@ -179,7 +179,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { vuexGetters } from '@/store'
 import { deptAndUserTreeList, treeselect } from '@/api/system/dept'
 import { getAllPostList } from '@/api/system/post'
 import { getRoleSelect } from '@/api/system/role'
@@ -187,7 +187,6 @@ import { addCluesRule, getCluesRule, updateCluesRule } from '@/api/system/clew'
 import { provinceAndCityData, CodeToText, TextToCode } from 'element-china-area-data'
 export default {
   components: {},
-  filters: {},
   data () {
     return {
       visible: false,
@@ -265,7 +264,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(['userId', 'name']),
+    ...vuexGetters(['userId', 'name']),
     rules () {
       const validUserType = (rule, value, callback) => {
         if (this.form.assignType === '0' && this.form.assignType && !this.form.userType) {

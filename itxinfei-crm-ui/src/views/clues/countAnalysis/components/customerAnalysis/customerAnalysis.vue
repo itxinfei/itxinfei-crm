@@ -45,16 +45,16 @@
               <el-table-column label="归属人" align="center" prop="createBy" />
               <el-table-column label="成交时间" prop="createTime" sortable align="center" />
               <!-- <el-table-column label="操作" align="center">
-                <template slot-scope="{ row }">
-                  <el-button type="text" size="mini" @click="goDetail(row)">详情</el-button>
+                <template v-slot="{ row }">
+                  <el-button type="text" size="small" @click="goDetail(row)">详情</el-button>
                 </template>
               </el-table-column> -->
             </el-table>
             <pagination
               v-show="total > 0"
               :total="total"
-              :page.sync="pageNum"
-              :limit.sync="pageSize"
+              v-model:page="pageNum"
+              v-model:limit="pageSize"
               @pagination="getList"
             />
           </div>
@@ -72,8 +72,8 @@ import Search from '@/components/common/Search.vue'
 import customerLineCharts from './customerLineCharts.vue'
 import customerPieCharts from './customerPieCharts.vue'
 import mixinViewModule from '@/mixins/view-module'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+import Treeselect from 'vue3-treeselect'
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 import dayjs from 'dayjs'
 import { listCourseSelect } from '@/api/clues/course'
 export default {

@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="visible" title="批量添加线索" :close-on-click-modal="false" :close-on-press-escape="false">
+  <el-dialog v-model="visible" title="批量添加线索" :close-on-click-modal="false" :close-on-press-escape="false">
     <div class="upload-box">
       <div class="title-box">上传文件</div>
       <div class="upload-con-box">

@@ -191,7 +191,6 @@ export default {
     saleRankingList,
     businessRankingList
   },
-  filters: {},
   data () {
     return {
       // 部门

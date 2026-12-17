@@ -56,9 +56,9 @@
           <!-- <el-table-column label="操作状态" prop="status" align="center" /> -->
           <!-- <el-table-column label="退出时间" align="center" /> -->
           <el-table-column label="操作" align="center" prop="btn">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
-                size="mini"
+                size="small"
                 type="text"
                 @click="handleView(scope.row,scope.index)"
               >查看</el-button>
@@ -68,8 +68,8 @@
         <pagination
           v-show="total > 0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         />
       </div>
@@ -77,8 +77,8 @@
     </div>
 
     <!-- 操作日志详细 -->
-    <el-dialog title="操作日志详细" :visible.sync="open" width="700px" append-to-body :close-on-click-modal="false">
-      <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" label-width="100px" size="mini">
+    <el-dialog title="操作日志详细" v-model="open" width="700px" append-to-body :close-on-click-modal="false">
+      <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" label-width="100px" size="small">
         <el-form-item class="wp-100" label="操作模块：">{{ form.title }}</el-form-item>
         <el-form-item
           label="登录信息："

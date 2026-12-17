@@ -3,6 +3,8 @@
 </template>
 
 <script>
+// quill 1.3.7 → 2.x：构造 API 不变，clipboard.pasteHTML 迁移为 clipboard.dangerouslyPasteHTML；
+// 对外约定（Vue3）：v-model 走 modelValue/update:modelValue，on-change 等事件名不变
 import Quill from 'quill'
 import 'quill/dist/quill.core.css'
 import 'quill/dist/quill.snow.css'
@@ -11,8 +13,8 @@ import 'quill/dist/quill.bubble.css'
 export default {
   name: 'Editor',
   props: {
-    /* 编辑器的内容 */
-    value: {
+    /* 编辑器的内容（Vue2 的 value prop 迁移为 v-model 的 modelValue） */
+    modelValue: {
       type: String,
       default: ''
     },
@@ -32,6 +34,7 @@ export default {
       default: false
     }
   },
+  emits: ['update:modelValue', 'on-change', 'on-text-change', 'on-selection-change', 'on-editor-change'],
   data () {
     return {
       Quill: null,
@@ -73,12 +76,12 @@ export default {
     }
   },
   watch: {
-    value: {
+    modelValue: {
       handler (val) {
         if (val !== this.currentValue) {
           this.currentValue = val === null ? '' : val
           if (this.Quill) {
-            this.Quill.pasteHTML(this.currentValue)
+            this.Quill.clipboard.dangerouslyPasteHTML(this.currentValue)
           }
         }
       },
@@ -88,20 +91,20 @@ export default {
   mounted () {
     this.init()
   },
-  beforeDestroy () {
+  beforeUnmount () {
     this.Quill = null
   },
   methods: {
     init () {
       const editor = this.$refs.editor
       this.Quill = new Quill(editor, this.options)
-      this.Quill.pasteHTML(this.currentValue)
+      this.Quill.clipboard.dangerouslyPasteHTML(this.currentValue)
       this.Quill.on('text-change', () => {
         const html = this.$refs.editor.children[0].innerHTML
         const text = this.Quill.getText()
         const quill = this.Quill
         this.currentValue = html
-        this.$emit('input', html)
+        this.$emit('update:modelValue', html)
         this.$emit('on-change', { html, text, quill })
       })
       this.Quill.on('text-change', (delta, oldDelta, source) => {
@@ -120,8 +123,8 @@ export default {
 
 <style>
 .editor, .ql-toolbar {
-  white-space: pre-wrap!important;
-  line-height: normal !important;
+  white-space: pre-wrap;
+  line-height: normal;
 }
 .quill-img {
   display: none;

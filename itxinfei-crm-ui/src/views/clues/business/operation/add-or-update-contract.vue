@@ -1,6 +1,6 @@
 <template>
   <!-- 添加或修改线索管理对话框 -->
-  <el-dialog title="添加合同" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog title="添加合同" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <el-form-item label="客户手机号" prop="phone">
         <el-input v-model="form.phone" placeholder="请输入手机号" />
@@ -53,7 +53,6 @@ export default {
   components: {
     PreviewPdf
   },
-  filters: {},
   data () {
     return {
       visible: false,

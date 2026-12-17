@@ -1,6 +1,6 @@
 <template>
   <!-- 分配线索对话框 -->
-  <el-dialog title="驳回" :visible.sync="visible" width="618px" append-to-body :close-on-click-modal="false">
+  <el-dialog title="驳回" v-model="visible" width="618px" append-to-body :close-on-click-modal="false">
     <el-form ref="form" class="cus-search-box cus-dialog-form-box" :model="form" :rules="rules">
       <el-form-item class="wp-100" label="原因说明" prop="reasons">
         <el-input v-model="form.reasons" type="textarea" :rows="4" show-word-limit placeholder="请输入原因说明" />
@@ -18,7 +18,6 @@ import { rejectContract } from '@/api/contract/contract'
 export default {
   components: {
   },
-  filters: {},
   data () {
     return {
       visible: false,

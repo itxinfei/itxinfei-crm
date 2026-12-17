@@ -1,0 +1,20 @@
+/* 主题桥：element-ui 时代 SCSS 变量（element-variables.scss）迁移为 Element Plus CSS 变量，
+ * 品牌色与原编译期主题一致（#05CC95 主色系），视觉零变化。token 定义文件允许字面量。 */
+:root {
+  --el-color-primary: #05cc95;
+  --el-color-primary-light-3: #42d6ae;
+  --el-color-primary-light-5: #73e1c2;
+  --el-color-primary-light-7: #a7ebd7;
+  --el-color-primary-light-8: #c1f2e3;
+  --el-color-primary-light-9: #dbffe9;
+  --el-color-primary-dark-2: #049e75;
+
+  --el-color-success: #00be76;
+  --el-color-warning: #ff9928;
+  --el-color-danger: #fd7065;
+  --el-color-info: #1e1e1e;
+
+  --el-border-color-light: #dfe4ed;
+  --el-border-color-lighter: #e6ebf5;
+  --el-table-border: 1px solid #dfe6ec;
+}

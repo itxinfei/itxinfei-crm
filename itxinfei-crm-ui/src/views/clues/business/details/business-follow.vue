@@ -233,12 +233,12 @@
                 <div v-show="dataList && dataList.length>0">
                   <el-table class="cus-table-box" :data="dataList" stripe>
                     <el-table-column label="本次沟通时间" align="center" min-width="140">
-                      <template slot-scope="scope">
+                      <template v-slot="scope">
                         <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
                       </template>
                     </el-table-column>
                     <el-table-column label="沟通重点" align="center" prop="id" min-width="150">
-                      <template slot-scope="scope">
+                      <template v-slot="scope">
                         <div v-if="scope.row.keyItems">
                           <span v-for="item in (scope.row.keyItems.split(','))" :key="item" class="cus-tag-box">
                             {{ keyItemsFormat(item) }}
@@ -247,7 +247,7 @@
                       </template>
                     </el-table-column>
                     <el-table-column label="沟通状态" align="center" min-width="150">
-                      <template slot-scope="scope">
+                      <template v-slot="scope">
                         <div class="cus-status">{{ trackStatusFormat(scope.row.trackStatus) }}</div>
                         <div v-show="scope.row.nextTime" class="cus-date">下次跟进{{ parseTime(scope.row.nextTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</div>
                       </template>
@@ -282,7 +282,6 @@ export default {
     AddOrUpdate,
     AddOrUpdateContract
   },
-  filters: {},
   data () {
     return {
       addOrUpdateVisible: false,
@@ -586,7 +585,7 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import "~@/assets/styles/modules/clue-details.scss";
+@import "../../../../assets/styles/modules/clue-details.scss";
 .customer-detail-box{
   .cus-form-box{
     display: block;

@@ -61,8 +61,8 @@
           <pagination
             v-show="total > 0"
             :total="total"
-            :page.sync="pageNum"
-            :limit.sync="pageSize"
+            v-model:page="pageNum"
+            v-model:limit="pageSize"
             @pagination="getList"
           />
         </div>
@@ -77,8 +77,8 @@ import Search from '@/components/common/Search.vue'
 import saleAnalysisChart from './saleAnalysisChart.vue'
 import mixinViewModule from '@/mixins/view-module'
 // import saleLineContractChart from './saleLineContractChart.vue'
-// import Treeselect from '@riophae/vue-treeselect'
-// import '@riophae/vue-treeselect/dist/vue-treeselect.css'
+// import Treeselect from 'vue3-treeselect'
+// import 'vue3-treeselect/dist/vue3-treeselect.css'
 // 销售统计 ---reportSalesStatisticsList废弃 归属部门  归属渠道 归属人
 import { deptStatisticsList, channelStatisticsList, ownerShipStatisticsList } from '@/api/clues/countAnalysis.js'
 import dayjs from 'dayjs'

@@ -27,7 +27,6 @@ export default {
     tabs1,
     tabs2
   },
-  filters: {},
   data () {
     return {
       activeName: 'tabs1'

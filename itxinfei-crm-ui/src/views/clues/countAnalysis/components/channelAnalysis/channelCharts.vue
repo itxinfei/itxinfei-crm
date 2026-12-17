@@ -322,7 +322,7 @@ export default {
             this.pieLeftChart.resize()
           })
 
-          this.$once('hook:beforeDestroy', () => {
+          this.$once('hook:beforeUnmount', () => {
             window.removeEventListener('resize', () => {
               this.pieLeftChart.resize()
             })

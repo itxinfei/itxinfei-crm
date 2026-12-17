@@ -117,30 +117,30 @@
             sortable
           />
           <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width" min-width="120">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
                 v-hasPermi="['contract:contract:info']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="previewHandle(scope.row.fileName)"
               >预览</el-button>
               <!-- <el-button
                 v-if="scope.row.status==3"
                 v-hasPermi="['contract:contract:edit']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="addOrUpdateHandle(scope.row.id)"
               >修改</el-button> -->
               <!-- <el-button
                 v-if="scope.row.status==1"
                 v-hasPermi="['contract:contract:audit']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="infoHandle(scope.row.id,'audit')"
               >审核</el-button> -->
               <el-button
                 v-hasPermi="['contract:contract:info']"
-                size="mini"
+                size="small"
                 type="text"
                 @click="infoHandle(scope.row.id,'info')"
               >详情</el-button>
@@ -151,8 +151,8 @@
         <pagination
           v-show="total>0"
           :total="total"
-          :page.sync="queryParams.pageNum"
-          :limit.sync="queryParams.pageSize"
+          v-model:page="queryParams.pageNum"
+          v-model:limit="queryParams.pageSize"
           @pagination="getList"
         />
       </div>

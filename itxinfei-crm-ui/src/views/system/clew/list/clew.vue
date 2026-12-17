@@ -19,25 +19,25 @@
           <el-table-column label="序号" align="center" type="index" width="75" />
           <el-table-column label="编号" align="center" prop="id" />
           <el-table-column label="条件" align="center" width="400">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <div v-html="rulesFormat(scope.row)" />
             </template>
           </el-table-column>
           <el-table-column label="分配" show-overflow-tooltip align="center" prop="assignObject">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               {{ assignTypeOptionsFormat(scope.row.assignType) }}-{{ String(scope.row.assignObjectNames) }}
             </template>
           </el-table-column>
           <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width" width="200">
-            <template slot-scope="scope">
+            <template v-slot="scope">
               <el-button
-                size="mini"
+                size="small"
                 type="text"
                 @click="addOrUpdateHandle(scope.row.id)"
               >修改</el-button>
               <el-button
                 class="del-text"
-                size="mini"
+                size="small"
                 type="text"
                 @click="handleDelete(scope.row.id)"
               >删除</el-button>
@@ -48,8 +48,8 @@
         <!-- <pagination
           v-show="total>0"
           :total="total"
-          :page.sync="pageNum"
-          :limit.sync="pageSize"
+          v-model:page="pageNum"
+          v-model:limit="pageSize"
           @pagination="getList"
         /> -->
       </div>
