@@ -12,7 +12,7 @@
     </parent>
 
     <groupId>com.itxinfei.crm</groupId>
-    <artifactId>itxinfei-crm-parent</artifactId>
+    <artifactId>itxinfei-crm</artifactId>
     <version>3.4.0</version>
 
     <name>itxinfei-crm</name>
