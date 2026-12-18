@@ -54,5 +54,7 @@ nbdist/
 
 !/docs/demo/
 !/docs/.nojekyll
+!/docs/brand/
+!/docs/brand/**
 # Cloudflare wrangler 本地部署缓存
 .wrangler/

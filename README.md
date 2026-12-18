@@ -1,9 +1,52 @@
-# 心飞客管
+<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI CRM" width="100%"/></p>
 
-<a href="https://gitee.com/itxinfei/itxinfei-crm/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-crm/badge/star.svg?theme=gvp" alt="star"></a>
-<a href="https://gitee.com/itxinfei/itxinfei-crm/members"><img src="https://gitee.com/itxinfei/itxinfei-crm/badge/fork.svg?theme=gvp" alt="fork"></a>
+<h1 align="center">心飞客管 · 以客户为中心的 CRM 系统</h1>
 
-> 官网：<https://itxinfei-crm.pages.dev/> ｜ 演示：<https://itxinfei-crm.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-crm> · <https://github.com/itxinfei/itxinfei-crm>
+<p align="center">
+  <b>线索客户商机 · 合同回款 · 公海池分配 · 售后工单 · 业绩看板</b><br/>
+  10 个 Maven 模块、319 个 Java 文件、135 个前端页面、3 个演示端；Spring Boot 4.0.10 + JDK 25 + MyBatis
+</p>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-crm/"><b>🌐 官网首页</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-crm/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-crm/demo/sales/"><b>💼 销售工作台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-crm/demo/mobile/"><b>📱 客户经理端演示</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-crm.pages.dev/"><b>🌐 官网首页</b></a> ·
+  <a href="https://itxinfei-crm.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-crm.pages.dev/demo/sales/"><b>💼 销售工作台演示</b></a> ·
+  <a href="https://itxinfei-crm.pages.dev/demo/mobile/"><b>📱 客户经理端演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-crm" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-crm" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-crm/releases">Releases</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-crm/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-crm/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-crm/members"><img src="https://gitee.com/itxinfei/itxinfei-crm/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img alt="JDK" src="https://img.shields.io/badge/JDK-25-brightgreen">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
+  <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-3.5.19-green">
+  <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3.5-2563eb">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不连接真实后端；访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台 / 销售工作台 / 客户经理端均为 <code>admin / 123456</code>，已预填，点登录即可进入。完整后端部署见「快速开始」。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 > **定位（是什么）**：心飞客管是一套以客户为中心的 CRM 系统，覆盖线索、客户、商机、合同、回款与售后工单，支持公海池分配、跟进提醒与业绩看板，适合中小企业全渠道客户经营。
 
@@ -74,12 +117,12 @@
 
 ### 8、环境要求
 
-- Node： 14.15+（集成npm）
-  https://nodejs.org/en/download
-- jdk 1.8+
-- mysql 8.0+
-- redis 5.6+
-- docs/安装手册/install.md)
+- JDK 25（Spring Boot 4.0.10）
+- Maven 3.9+
+- Node.js 24.16.0（前端 `itxinfei-crm-ui`，Vite 8）
+- MySQL 8.0+
+- Redis 6+
+- 完整部署见 `docs/安装手册/install.md`
 
 ### 9、快速开始（本地跑起来）
 
@@ -109,10 +152,10 @@ mvn clean package -DskipTests
 **⑤ 启动后端**
 
 ```bash
-java -jar itxinfei-crm-admin/target/itxinfei-crm-admin.jar
+java -jar itxinfei-crm-admin/target/itxinfei-crm-admin-*.jar
 ```
 
-后端默认端口 `8080`，启动日志出现 `Started ItxinfeiCrmApplication` 即成功。
+后端默认端口 `8080`，启动日志出现 `Started ItxinfeiCrmApplication` 即成功（jar 名以 `target/` 下实际产物为准）。
 
 **⑥ 启动前端**
 
@@ -122,14 +165,16 @@ npm install
 npm run dev
 ```
 
-浏览器打开终端提示的地址（Vue CLI 默认 `http://localhost:80` 或 `8081`），账号密码见 SQL 初始化数据。完整部署（Nginx + 生产构建）见 `docs/安装手册/`。
+浏览器打开 Vite 终端提示的地址（默认 `http://localhost:5173`，以 `vite.config` 实际端口为准），账号密码见 SQL 初始化数据。完整部署（Nginx + 生产构建）见 `docs/安装手册/`。
 
 ## 关键数字
 
-以下数字来自仓库 README 与配置，可核对（结构/环境统计，非压测数据）：
+以下数字来自仓库源码、`itxinfei-crm.sql` 与配置，可核对（结构/环境统计，非压测数据）：
 
-- 后端服务端口 **8080**，前端 Vue CLI 默认 **80 / 8081**，Redis 默认 **6379**
-- 环境要求 **JDK 1.8+ / MySQL 8.0+**
+- **10 个 Maven 模块、319 个 Java 文件、135 个 Vue 页面**（`itxinfei-crm-ui`，Vue 3.5 + Element Plus 2.14 + Vite 8）
+- **25 张数据表**（`itxinfei-crm.sql`），**3 个演示端**：运营后台 / 销售工作台 / 客户经理端（`admin / 123456`）
+- 后端服务端口 **8080**，前端 Vite 默认 **5173**，Redis 默认 **6379**
+- 技术基线 **JDK 25 / Spring Boot 4.0.10 / MySQL 8.0+**
 - 覆盖 **6** 类客户经营对象：线索、客户、商机、合同、回款、售后工单
 
 ## 界面截图
@@ -166,16 +211,6 @@ npm run dev
 - 未附压测报告与性能数字；上面的数字是结构与环境统计，不是性能数据。
 - 完整部署（Nginx + 生产构建）见 `docs/安装手册/`，本 README 的快速开始为本地开发路径。
 - 项目用于学习与二次开发参考，未做生产级安全审计。
-
-## 二、项目截图
-
-> 当前仓库未收录真实系统 UI 截图，以下为占位，待真实运行环境补充；不把图标或架构图当作界面截图。
-
-### 1、线索管理
-
-### 2、商机管理
-
-### 3、统计分析
 
 ## License
 
