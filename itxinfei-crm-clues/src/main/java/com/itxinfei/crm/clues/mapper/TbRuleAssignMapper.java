@@ -6,7 +6,7 @@ import com.itxinfei.crm.clues.domain.TbRuleAssign;
 /**
  * 规则分配Mapper接口
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-08
  */
 public interface TbRuleAssignMapper 

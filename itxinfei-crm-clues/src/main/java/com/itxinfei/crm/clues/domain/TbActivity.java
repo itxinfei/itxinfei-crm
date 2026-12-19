@@ -10,7 +10,7 @@ import com.itxinfei.crm.common.core.domain.BaseEntity;
 /**
  * 活动管理对象 tb_activity
  *
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-02
  */
 public class TbActivity extends BaseEntity

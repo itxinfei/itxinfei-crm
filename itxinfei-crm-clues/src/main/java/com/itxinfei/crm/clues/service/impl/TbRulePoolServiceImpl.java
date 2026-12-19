@@ -12,7 +12,7 @@ import com.itxinfei.crm.clues.service.ITbRulePoolService;
 /**
  * 线索池规则Service业务层处理
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-16
  */
 @Service

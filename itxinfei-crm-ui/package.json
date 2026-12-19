@@ -2,7 +2,7 @@
   "name": "itxinfei-crm-admin",
   "version": "1.0.0",
   "description": "汇客CRM管理系统",
-  "author": "汇客",
+  "author": "itxinfei",
   "license": "MIT",
   "type": "module",
   "scripts": {

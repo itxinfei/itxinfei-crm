@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
- * @author
+ * @author itxinfei
  */
 @Component("activityTask")
 public class ActivityTask {

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * @className: MinioConfig
- * @author Hope
+ * @author itxinfei
  * @date 2020/7/28 13:43
  * @description: MinioConfig
  */

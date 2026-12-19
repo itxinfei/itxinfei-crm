@@ -11,7 +11,7 @@ import com.itxinfei.crm.common.core.domain.entity.SysUser;
 /**
  * 线索管理Service接口
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-02
  */
 public interface ITbClueService {

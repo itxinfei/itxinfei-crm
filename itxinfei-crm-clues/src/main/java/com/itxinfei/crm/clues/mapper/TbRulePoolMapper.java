@@ -6,7 +6,7 @@ import com.itxinfei.crm.clues.domain.TbRulePool;
 /**
  * 线索池规则Mapper接口
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-16
  */
 public interface TbRulePoolMapper 

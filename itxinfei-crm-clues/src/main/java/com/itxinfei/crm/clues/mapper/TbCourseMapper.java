@@ -6,7 +6,7 @@ import com.itxinfei.crm.clues.domain.TbCourse;
 /**
  * 课程管理Mapper接口
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-01
  */
 public interface TbCourseMapper 

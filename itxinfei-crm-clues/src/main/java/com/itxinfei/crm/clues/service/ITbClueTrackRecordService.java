@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 线索跟进记录Service接口
  * 
- * @author WGL
+ * @author itxinfei
  * @date 2022-04-19
  */
 public interface ITbClueTrackRecordService {

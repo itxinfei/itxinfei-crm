@@ -8,7 +8,7 @@ import com.itxinfei.crm.clues.domain.vo.IndexStatisticsVo;
 
 /**
  * 首页统计分析的Mapper
- * @author Administrator
+ * @author itxinfei
  *
  */
 public interface ReportMapper {

@@ -6,7 +6,7 @@ import com.itxinfei.crm.clues.domain.TbRuleExpression;
 /**
  * 规则达式Service接口
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-08
  */
 public interface ITbRuleExpressionService 

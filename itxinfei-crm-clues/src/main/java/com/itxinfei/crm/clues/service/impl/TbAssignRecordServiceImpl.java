@@ -11,7 +11,7 @@ import com.itxinfei.crm.clues.service.ITbAssignRecordService;
 /**
  * 线索分配记录Service业务层处理
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-19
  */
 @Service

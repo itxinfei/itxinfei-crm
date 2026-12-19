@@ -11,7 +11,7 @@ import com.itxinfei.crm.common.utils.StringUtils;
 
 /**
  * 自定义权限实现，ss取自SpringSecurity首字母
- * @author wgl
+ * @author itxinfei
  */
 @Service("ss")
 public class PermissionService {

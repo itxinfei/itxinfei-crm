@@ -6,7 +6,7 @@ import java.util.Date;
 /**
  * 岗位信息表(SysPost)实体类
  *
- * @author makejava
+ * @author itxinfei
  * @since 2024-05-25 14:12:44
  */
 public class SysPost implements Serializable {

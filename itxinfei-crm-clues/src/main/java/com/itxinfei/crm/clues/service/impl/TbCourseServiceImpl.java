@@ -12,7 +12,7 @@ import com.itxinfei.crm.clues.service.ITbCourseService;
 /**
  * 课程管理Service业务层处理
  * 
- * @author wgl
+ * @author itxinfei
  * @date 2021-04-01
  */
 @Service
