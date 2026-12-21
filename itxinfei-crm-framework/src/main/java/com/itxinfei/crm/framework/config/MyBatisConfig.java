@@ -5,9 +5,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Properties;
 import javax.sql.DataSource;
 import org.apache.ibatis.io.VFS;
+import org.apache.ibatis.plugin.Interceptor;
 import org.apache.ibatis.session.SqlSessionFactory;
+import com.github.pagehelper.PageInterceptor;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.boot.autoconfigure.SpringBootVFS;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -128,6 +131,23 @@ public class MyBatisConfig
         sessionFactory.setTypeAliasesPackage(typeAliasesPackage);
         sessionFactory.setMapperLocations(resolveMapperLocations(StringUtils.split(mapperLocations, ",")));
         sessionFactory.setConfigLocation(new DefaultResourceLoader().getResource(configLocation));
+        // 规范禁用 pagehelper-spring-boot-starter，改为手动注册 PageInterceptor（属性沿用 yml 的 pagehelper.*）
+        sessionFactory.setPlugins(new Interceptor[] { buildPageHelperInterceptor() });
         return sessionFactory.getObject();
+    }
+
+    /**
+     * 注册 PageHelper 分页拦截器，属性读取自 application.yml 的 pagehelper.* 段
+     */
+    private Interceptor buildPageHelperInterceptor()
+    {
+        PageInterceptor interceptor = new PageInterceptor();
+        Properties props = new Properties();
+        props.setProperty("helperDialect", env.getProperty("pagehelper.helperDialect", "mysql"));
+        props.setProperty("reasonable", env.getProperty("pagehelper.reasonable", "true"));
+        props.setProperty("supportMethodsArguments", env.getProperty("pagehelper.supportMethodsArguments", "false"));
+        props.setProperty("params", env.getProperty("pagehelper.params", "count=countSql"));
+        interceptor.setProperties(props);
+        return interceptor;
     }
 }

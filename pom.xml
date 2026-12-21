@@ -29,8 +29,10 @@
         <druid.version>1.2.28</druid.version>
         <bitwalker.version>1.21</bitwalker.version>
         <kaptcha.version>2.3.2</kaptcha.version>
-        <pagehelper.boot.version>4.1.1</pagehelper.boot.version>
+        <pagehelper.version>6.1.1</pagehelper.version>
         <mybatis.version>3.5.19</mybatis.version>
+        <!-- Boot 4 BOM 不再托管第三方 starter，显式定版 -->
+        <mybatis-spring-boot.version>4.0.1</mybatis-spring-boot.version>
         <fastjson2.version>2.0.66</fastjson2.version>
         <oshi.version>6.9.1</oshi.version>
         <jna.version>5.18.1</jna.version>
@@ -76,11 +78,11 @@
                 <version>${bitwalker.version}</version>
             </dependency>
 
-            <!-- pagehelper 分页插件 -->
+            <!-- pagehelper 分页插件（规范只用纯库，禁用 starter） -->
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
-                <artifactId>pagehelper-spring-boot-starter</artifactId>
-                <version>${pagehelper.boot.version}</version>
+                <artifactId>pagehelper</artifactId>
+                <version>${pagehelper.version}</version>
             </dependency>
 
             <!-- 获取系统信息 -->
@@ -247,6 +249,14 @@
                 <groupId>org.mybatis</groupId>
                 <artifactId>mybatis</artifactId>
                 <version>${mybatis.version}</version>
+            </dependency>
+
+            <!-- mybatis-spring（版本随 mybatis-spring-boot-starter 传递，不单独钉死） -->
+            <!-- mybatis-spring-boot-starter（提供 SpringBootVFS 等自动装配，不含分页插件） -->
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis-spring-boot.version}</version>
             </dependency>
 
             <!-- easy Excel -->

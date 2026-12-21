@@ -43,6 +43,12 @@
             <artifactId>druid-spring-boot-4-starter</artifactId>
         </dependency>
 
+        <!-- MyBatis：原先由 pagehelper starter 传递引入，规范改用纯库后需显式声明（含 SqlSessionFactory 与 SpringBootVFS） -->
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+        </dependency>
+
         <!-- 验证码 -->
         <dependency>
             <groupId>com.github.penggle</groupId>
