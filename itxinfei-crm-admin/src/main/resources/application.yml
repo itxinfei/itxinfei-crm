@@ -81,7 +81,7 @@ token:
     # 令牌自定义标识
     header: Authorization
     # 令牌密钥
-    secret: abcdefghijklmnopqrstuvwxyz
+    secret: ${JWT_SECRET:please-change-me-32bytes-min}
     # 令牌有效期（默认30分钟）
     expireTime: 30
 
@@ -106,8 +106,8 @@ pagehelper:
 minio:
   endpoint: 127.0.0.1
   port: 9000
-  accessKey: minioadmin
-  secretKey: minioadmin
+  accessKey: ${MINIO_ACCESS_KEY:change-me}
+  secretKey: ${MINIO_SECRET_KEY:change-me}
   secure: false
   bucketName: "itxinfei-crm-crm"
   configDir: "/data/excel"
