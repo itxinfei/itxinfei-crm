@@ -94,7 +94,7 @@ export default {
       margin: 16px 0 0;
       padding: 0;
       font-size: 18px;
-      font-family: FZLTZHK;
+      font-family: 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
       text-align: left;
       color: #ffffff;
       line-height: 25px;

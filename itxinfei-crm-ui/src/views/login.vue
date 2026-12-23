@@ -278,7 +278,6 @@ export default {
     // height: 28px;
     font-weight: 500;
     // line-height: 28px;
-    // font-family: FZLTZHK;
     font-size: 20px;
     color: #333333;
     margin-left: 10px;

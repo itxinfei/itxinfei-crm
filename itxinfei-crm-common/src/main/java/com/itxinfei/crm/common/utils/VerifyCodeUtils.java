@@ -21,7 +21,7 @@ import javax.imageio.ImageIO;
  */
 public class VerifyCodeUtils
 {
-    // 使用到Algerian字体，系统里没有的话需要安装字体，字体只显示大写，去掉了1,0,i,o几个容易混淆的字符
+    // 使用逻辑字体 SansSerif（跨环境可用），只显示大写，去掉了1,0,i,o几个容易混淆的字符
     public static final String VERIFY_CODES = "123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
     private static Random random = new SecureRandom();
@@ -121,7 +121,7 @@ public class VerifyCodeUtils
 
         g2.setColor(getRandColor(100, 160));
         int fontSize = h - 4;
-        Font font = new Font("Algerian", Font.ITALIC, fontSize);
+        Font font = new Font(Font.SANS_SERIF, Font.ITALIC, fontSize);
         g2.setFont(font);
         char[] chars = code.toCharArray();
         for (int i = 0; i < verifySize; i++)
