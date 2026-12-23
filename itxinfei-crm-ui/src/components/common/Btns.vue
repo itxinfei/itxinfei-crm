@@ -63,7 +63,7 @@ export default {
         border-radius: 6px;
         height: 32px;
         font-size: 14px;
-        font-family: PingFangSC, PingFangSC-Semibold;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
         font-weight: 600;
         text-align: center;
         cursor: pointer;

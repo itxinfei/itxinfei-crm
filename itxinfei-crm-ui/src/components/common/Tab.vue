@@ -58,7 +58,7 @@ export default {
         cursor: pointer;
         display:inline-block;
         text-align: center;
-        font-family: PingFangSC, PingFangSC-Regular;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
         font-weight: 400;
         margin-left: 60px;
       }
@@ -69,7 +69,7 @@ export default {
 
     .active {
       font-size: 14px;
-      font-family: PingFangSC, PingFangSC-Medium;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
       color: #333333;
       border-radius: 1px;
       font-weight: 550;

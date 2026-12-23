@@ -300,7 +300,7 @@ export default {
           margin: 0;
           width: 100%;
           font-size: 14px;
-          font-family: PingFangSC, PingFangSC-Medium;
+          font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
           font-weight: 550;
           text-align: left;
           color: #333333;
@@ -325,7 +325,7 @@ export default {
               p {
                 margin: 0;
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Regular;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
                 font-weight: 400;
                 text-align: left;
                 // color: #aeb5c4;
@@ -335,7 +335,7 @@ export default {
                 margin: 0;
                 margin-top: 5px;
                 font-size: 24px;
-                font-family: PingFangSC, PingFangSC-Medium;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
                 font-weight: 500;
                 text-align: left;
                 color: #333333;
@@ -370,14 +370,14 @@ export default {
             .content-left {
               p {
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Regular;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
                 font-weight: 400;
                 text-align: left;
                 color: #aeb5c4;
               }
               h4 {
                 font-size: 16px;
-                font-family: PingFangSC, PingFangSC-Medium;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
                 font-weight: 500;
                 text-align: left;
                 color: #333333;
@@ -410,7 +410,7 @@ export default {
           margin: 0;
           width: 100%;
           font-size: 14px;
-          font-family: PingFangSC, PingFangSC-Medium;
+          font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
           font-weight: 550;
           text-align: left;
           color: #333333;
@@ -436,7 +436,7 @@ export default {
                 p {
                   margin: 0;
                   font-size: 14px;
-                  font-family: PingFangSC, PingFangSC-Regular;
+                  font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
                   font-weight: 400;
                   text-align: left;
                   // color: #aeb5c4;
@@ -446,7 +446,7 @@ export default {
                   margin: 0;
                   margin-top: 5px;
                   font-size: 24px;
-                  font-family: PingFangSC, PingFangSC-Medium;
+                  font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
                   font-weight: 500;
                   text-align: left;
                   color: #333333;
@@ -456,7 +456,7 @@ export default {
                 margin-left: 34px;
               p {
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Regular;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
                 font-weight: 400;
                 text-align: left;
                 // color: #aeb5c4;
@@ -464,7 +464,7 @@ export default {
               }
               h4 {
                 font-size: 16px;
-                font-family: PingFangSC, PingFangSC-Medium;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
                 font-weight: 500;
                 text-align: left;
                 color: #333333;

@@ -350,7 +350,7 @@ export default {
       margin: 0;
       margin: 41px 0 20px 0;
       font-size: 14px;
-      font-family: PingFangSC, PingFangSC-Medium;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
       font-weight: 550;
       text-align: left;
       color: #333333;

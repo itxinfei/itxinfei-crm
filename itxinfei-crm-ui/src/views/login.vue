@@ -245,7 +245,7 @@ export default {
   width: 100%;
   text-align: center;
   color: #fff;
-  font-family: Arial;
+  font-family: 'Noto Sans SC', Arial;
   font-size: 12px;
   letter-spacing: 1px;
 }
