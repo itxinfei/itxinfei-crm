@@ -39,7 +39,7 @@
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
   <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-3.5.19-green">
   <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3.5-2563eb">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
@@ -153,7 +153,7 @@ Open the Vite address printed in the terminal (default `http://localhost:5173`, 
 
 ## License
 
-Released under the MIT License; see [LICENSE](LICENSE). The codebase is derived from RuoYi, copyright (c) 2018 RuoYi.
+Released under the Apache-2.0 License; see [LICENSE](LICENSE). The codebase is derived from RuoYi (copyright (c) 2018 RuoYi, MIT); see [NOTICE](NOTICE).
 
 ## Contact
 
