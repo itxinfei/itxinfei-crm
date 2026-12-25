@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-crm/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-crm/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-crm/demo/sales/"><b>💼 销售工作台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-crm/demo/mobile/"><b>📱 客户经理端演示</b></a>
+  <a href="https://itxinfei-crm.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-crm.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-crm.pages.dev/demo/sales/"><b>💼 销售工作台演示</b></a> ·
+  <a href="https://itxinfei-crm.pages.dev/demo/mobile/"><b>📱 客户经理端演示</b></a>
 </p>
 
 <p align="center">
