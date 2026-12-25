@@ -35,7 +35,7 @@
         <mybatis-spring-boot.version>4.0.1</mybatis-spring-boot.version>
         <fastjson2.version>2.0.66</fastjson2.version>
         <oshi.version>6.9.1</oshi.version>
-        <jna.version>5.18.1</jna.version>
+        <jna.version>5.19.1</jna.version>
         <commons.io.version>2.22.0</commons.io.version>
         <commons.fileupload.version>1.6.0</commons.fileupload.version>
         <commons.collections.version>3.2.2</commons.collections.version>
