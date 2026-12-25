@@ -39,7 +39,7 @@
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
   <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-3.5.19-green">
   <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3.5-2563eb">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
 </p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
@@ -117,7 +117,7 @@
 | **现代前端** | Vue 3.5 + Vite 8 + TypeScript + Element Plus 2.14.9 + Pinia + ECharts，含销售工作台与移动客户经理端 |
 | **数据开箱** | 25 张表 + 2512 条初始化数据，导入后可快速体验业务流程 |
 | **三端可演示** | 运营后台、销售工作台、客户经理端静态 mock，访问码 `itxinfei` |
-| **许可宽松** | 采用 **MIT** 协议，可自由学习、修改与商用，只需保留版权声明 |
+| **许可宽松** | 采用 **Apache-2.0** 协议，可自由学习、修改与商用，需保留版权与许可声明 |
 
 <details>
 <summary>展开：后端模块职责</summary>
@@ -245,7 +245,7 @@ npm run build      # 生产构建（vite build）
 | 官网部署工作流 | [`.github/workflows/deploy-cf-pages.yml`](.github/workflows/deploy-cf-pages.yml) |
 | 商业交付方案 | [在线查看方案](docs/paid/商业交付方案-crm.md) · [Word 版](docs/paid/商业交付方案-crm.docx) |
 | 贡献 / 安全 / 变更 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 开源协议 | [`LICENSE`](LICENSE)（MIT） |
+| 开源协议 | [`LICENSE`](LICENSE)（Apache-2.0） |
 | 英文 README | [`README.en.md`](README.en.md) |
 
 > 本仓 `docs/` 下无独立部署文档与本地徽章目录，头部徽章沿用 shields.io 外链；`_backup-crm-ui-migration-20261217-182659/` 为前端迁移备份目录，不参与构建与运行。
@@ -263,13 +263,13 @@ npm run build      # 生产构建（vite build）
 - **部署编排缺失**：本轮扫描未发现 `docker-compose.yml` / `Dockerfile`，需自行准备 MySQL、Redis 与 JDK 25 运行环境并编写部署脚本；仓库无独立 `DEPLOY.md`。
 - **前端备份目录与版本口径**：`itxinfei-crm-ui` 为当前主工程（140 个 `.vue`），`_backup-crm-ui-migration-20261217-182659/` 是 2026-12-17 前端迁移前备份（135 个 `.vue`），不参与构建；`engines.node` 声明 `>=18`，但全仓统一基线为 Node 24.16.0（根 `.nvmrc`）。
 - **截图与演示口径**：`docs/screenshots/` 为 2026-12 静态演示整理，`docs/demo/` 为 mock 数据，均非 192.168.20.88 运行环境；`mobile` 端有可点演示但本轮未提供专属截图。
-- **许可注意**：本仓为 **MIT** 协议（与多数心飞业务仓的 Apache-2.0 不同），可自由商用，但分发时必须保留原版权声明与 MIT 许可文本。
+- **许可注意**：本仓为 **Apache-2.0** 协议（与多数心飞业务仓一致），可自由商用，分发时须保留版权与许可声明；上游 RuoYi 的 MIT 版权声明见 [`NOTICE`](NOTICE)。
 
 ---
 
 ## 开源版与商业交付
 
-本仓源码以 **MIT** 协议开源（见 [`LICENSE`](LICENSE)），可自由学习、修改与商用，分发时保留版权声明与许可文本即可。商业方案见：[在线查看方案](docs/paid/商业交付方案-crm.md)　|　[下载 Word 版](docs/paid/商业交付方案-crm.docx)。
+本仓源码以 **Apache-2.0** 协议开源（见 [`LICENSE`](LICENSE)），可自由学习、修改与商用，分发时保留版权与许可声明即可；上游 RuoYi 的 MIT 声明见 [`NOTICE`](NOTICE)。商业方案见：[在线查看方案](docs/paid/商业交付方案-crm.md)　|　[下载 Word 版](docs/paid/商业交付方案-crm.docx)。
 
 | 项目 | 开源版（本仓库） | 商业交付 |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ npm run build      # 生产构建（vite build）
 
 ## 授权与联系
 
-本项目基于 [MIT License](LICENSE) 开源，详见 [`LICENSE`](LICENSE)；商业定制与私有化交付请邮件联系。
+本项目基于 [Apache-2.0 License](LICENSE) 开源，详见 [`LICENSE`](LICENSE)；商业定制与私有化交付请邮件联系。
 
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
@@ -309,8 +309,8 @@ npm run build      # 生产构建（vite build）
 **演示账号是什么？**
 静态演示站三端（admin / sales / mobile）均预填 `admin / 123456`，仅用于前端 mock 登录；接入后端后以数据库用户与 JWT 认证为准。
 
-**MIT 和其他仓的 Apache-2.0 有什么区别？**
-两者都允许商用与修改；MIT 更简短，要求保留版权声明与许可文本，Apache-2.0 额外包含专利授权与变更说明。本仓以根目录 [`LICENSE`](LICENSE) 的 MIT 文本为准，分发时不要替换成其他协议。
+**Apache-2.0 和其他协议的仓有什么区别？**
+Apache-2.0 允许商用与修改，且额外包含专利授权与变更说明，与多数心飞业务仓一致。本仓以根目录 [`LICENSE`](LICENSE) 的 Apache-2.0 文本为准，分发时不要替换成其他协议；上游 RuoYi 的 MIT 版权声明保留在 [`NOTICE`](NOTICE)。
 
 **为什么没有 docker-compose 和部署文档？**
 本轮扫描未发现容器编排文件，仓库也无独立 `DEPLOY.md`；可按「启动」准备 JDK 25、MySQL、Redis 后直接运行，生产容器化与 Nginx 编排需自行补充。
@@ -326,4 +326,4 @@ Issue 与 PR 都欢迎，方向先在 Issue 里聊清楚再动手。主分支统
 
 ---
 
-<p align="center"><sub>心飞客管 · JDK 25 · Spring Boot 4.0.10 · MyBatis 3.5.19 · MIT</sub></p>
+<p align="center"><sub>心飞客管 · JDK 25 · Spring Boot 4.0.10 · MyBatis 3.5.19 · Apache-2.0</sub></p>

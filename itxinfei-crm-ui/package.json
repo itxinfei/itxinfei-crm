@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "汇客CRM管理系统",
   "author": "itxinfei",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "ui:check": "node scripts/ui-style.mjs",
