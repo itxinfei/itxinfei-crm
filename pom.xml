@@ -46,7 +46,7 @@
         <miniio.version>8.5.17</miniio.version>
         <esay_excel.version>4.0.3</esay_excel.version>
         <xxl_job.version>2.1.0</xxl_job.version>
-        <okHttp.version>4.12.0</okHttp.version>
+        <okHttp.version>5.5.1</okHttp.version>
             <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
             <httpcore5.version>5.4.3</httpcore5.version>
             <httpclient5.version>5.6.3</httpclient5.version>
