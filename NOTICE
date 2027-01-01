@@ -39,3 +39,5 @@ MIT 许可发布，原始版权声明的完整内容如下：
 构建与运行还依赖若干独立维护的开源组件，及其各自许可条款。上述组件的版权与
 许可条件由各自发行包和依赖清单（pom.xml、package-lock.json）约束。本声明不为
 任何第三方代码重新授权，也不构成完整 SBOM 或版权审查结论。
+
+随源码分发的图标库 itxinfei-crm-ui/src/assets/iconfont/（8 个文件）为阿里 iconfont 平台生成的离线包（另 itxinfei-crm-nginx/html/static/img/iconfont.*.svg 随静态资源分发），其来源与可商用范围以 iconfont.cn 平台条款及所选图标作者授权为准。
