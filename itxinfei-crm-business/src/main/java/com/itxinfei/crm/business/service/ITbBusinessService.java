@@ -8,7 +8,7 @@ import com.itxinfei.crm.business.domain.TbBusiness;
 /**
  * 商机Service接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2021-04-25
  */
 public interface ITbBusinessService {

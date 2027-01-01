@@ -8,7 +8,7 @@ import com.itxinfei.crm.contract.domain.TbContract;
 /**
  * 合同Service接口
  * 
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2021-05-19
  */
 public interface ITbContractService 

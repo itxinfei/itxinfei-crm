@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 活动管理Mapper接口
  * 
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2021-04-01
  */
 public interface TbActivityMapper {

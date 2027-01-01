@@ -1,6 +1,6 @@
  /**
  * 角色权限处理
- * Copyright (c) 2019 itxinfei-crm
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  */
 import store from '@/store'
 

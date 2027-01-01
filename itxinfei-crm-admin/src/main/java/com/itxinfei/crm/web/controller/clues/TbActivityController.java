@@ -28,7 +28,7 @@ import com.itxinfei.crm.common.enums.BusinessType;
 /**
  * 活动管理Controller
  * 
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @date 2021-04-01
  */
 @RestController

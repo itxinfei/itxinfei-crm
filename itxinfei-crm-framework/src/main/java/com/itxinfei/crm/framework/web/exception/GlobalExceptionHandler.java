@@ -18,7 +18,7 @@ import com.itxinfei.crm.common.utils.StringUtils;
 
 /**
  * 全局异常处理器
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

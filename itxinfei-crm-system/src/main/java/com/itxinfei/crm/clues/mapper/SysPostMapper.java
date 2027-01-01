@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 岗位信息表(SysPost)表数据库访问层
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2024-05-25 14:12:43
  */
 public interface SysPostMapper {
